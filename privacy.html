@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — FolioLM Exporter</title>
+  <meta name="description" content="Privacy Policy for FolioLM Exporter. 100% client-side Chrome &amp; Edge extension with zero server upload, zero telemetry, and minimal permissions.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="privacy">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter Home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v0.9.5</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html" data-i18n="nav_home">Overview</a>
+        <a href="./index.html#formats" data-i18n="nav_formats">Formats</a>
+        <a href="./privacy.html" aria-current="page" data-i18n="nav_privacy">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="./index.html" data-i18n="pol_back">← Back to FolioLM</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="policy-main">
+    <div class="container">
+      <article class="policy-shell">
+        <div class="policy-meta">
+          <span class="pill pill-brand" data-i18n="pol_effective">Effective Date: December 5, 2026</span>
+          <span class="pill" data-i18n="pol_version">Extension Version: v0.9.5 (MV3)</span>
+        </div>
+
+        <h1 data-i18n="pol_title">Privacy Policy — FolioLM Exporter</h1>
+
+        <p class="policy-summary" data-i18n="pol_summary">
+          Short version: FolioLM Exporter runs 100% locally inside your browser. We do not collect, transmit, store, sell, or analyze your notebooks, prompts, notes, mind maps, or exported files on any server.
+        </p>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s1_h2">1. Scope &amp; Architecture</h2>
+          <p data-i18n="pol_s1_p1">
+            FolioLM Exporter ("FolioLM") is a strictly client-side browser extension built to export your own conversations, reports, study guides, mind maps, flashcards, and quizzes from notebooklm.google.com and notebook.google.com into local files.
+          </p>
+          <p data-i18n="pol_s1_p2">
+            Every parser, ZIP packager, OOXML (.docx) generator, SVG/OPML/Mermaid/Canvas serializer, and direct binary PDF renderer executes solely inside your local browser memory.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s2_h2">2. Data Collection &amp; Transmission</h2>
+          <ul>
+            <li>
+              <strong data-i18n="pol_s2_l1_k">Zero Server Upload:</strong>
+              <span data-i18n="pol_s2_l1_v">FolioLM does not operate a backend server and never sends your notebook titles, sources, chat turns, citations, mind maps, flashcards, or generated files over the network.</span>
+            </li>
+            <li>
+              <strong data-i18n="pol_s2_l2_k">Zero Analytics or Telemetry:</strong>
+              <span data-i18n="pol_s2_l2_v">FolioLM contains no Google Analytics, Mixpanel, Sentry, ad networks, fingerprinting scripts, or tracking pixels.</span>
+            </li>
+            <li>
+              <strong data-i18n="pol_s2_l3_k">No Account or Personal Information Required:</strong>
+              <span data-i18n="pol_s2_l3_v">You do not need to create an account, sign in, or provide an email address to use FolioLM.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s3_h2">3. Browser Permissions Explained</h2>
+          <p data-i18n="pol_s3_p1">
+            FolioLM requests only the minimal Manifest V3 permissions required to read visible NotebookLM content on user action and save files locally:
+          </p>
+          <ul>
+            <li>
+              <strong data-i18n="pol_s3_l1_k">activeTab:</strong>
+              <span data-i18n="pol_s3_l1_v">Used only when you interact with FolioLM on an open NotebookLM or Gemini Notebook tab to read the active page DOM and build your requested export locally.</span>
+            </li>
+            <li>
+              <strong data-i18n="pol_s3_l2_k">storage (chrome.storage.local):</strong>
+              <span data-i18n="pol_s3_l2_v">Used solely on your local device to temporarily pass rendered Print/PDF HTML to FolioLM's local preview page (print.html) and to store lightweight local preferences (such as selected export options, export count, and UI banner dismissal state). Nothing in storage is synced to external servers.</span>
+            </li>
+            <li>
+              <strong data-i18n="pol_s3_l3_k">Host Access (notebooklm.google.com, notebook.google.com):</strong>
+              <span data-i18n="pol_s3_l3_v">Allows FolioLM's content script to discover exportable items (Chat Q&amp;A, Studio artifacts, Notes) inside your open NotebookLM / Gemini Notebook tab.</span>
+            </li>
+            <li>
+              <strong data-i18n="pol_s3_l4_k">Sandboxed Frame Host Access (*.scf.usercontent.goog, *.googleusercontent.com):</strong>
+              <span data-i18n="pol_s3_l4_v">NotebookLM renders interactive Mind Maps, Flashcards, and Quizzes inside Google-hosted sandboxed iframes. Scoped frame access allows FolioLM to read those rendered interactive artifacts locally when you trigger an export—without granting access to unrelated websites.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s4_h2">4. Data Retention &amp; Deletion</h2>
+          <p data-i18n="pol_s4_p1">
+            All extracted notebook content is processed transiently in browser memory and written directly to your device via standard browser file downloads. Temporary preview payloads in chrome.storage.local are overwritten on subsequent exports, and all local preferences are permanently removed if you uninstall the extension or clear extension storage.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s5_h2">5. Chrome Web Store User Data Policy Compliance</h2>
+          <p data-i18n="pol_s5_p1">
+            FolioLM Exporter adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements. Because FolioLM performs all processing locally and transmits zero user data off-device, user data is never sold to third parties, never transferred for advertising or lending/creditworthiness purposes, and never used to train external AI models.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2 data-i18n="pol_s6_h2">6. Changes &amp; Contact</h2>
+          <p data-i18n="pol_s6_p1">
+            If permissions or privacy practices ever change in a future release, this Privacy Policy will be updated with a revised effective date prior to publishing the new extension version. For privacy inquiries or bug reports, please reach out via the extension's official store support tab or project repository.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">FolioLM Exporter · v0.9.5 · 100% client-side browser extension. Not affiliated with Google.</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav_home">Overview</a>
+        <a href="./privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

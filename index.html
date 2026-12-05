@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolioLM Exporter — Local NotebookLM &amp; Gemini Notebook Exporter</title>
+  <meta name="description" content="Export NotebookLM and Gemini Notebook chats, reports, interactive mind maps, flashcards, and quizzes into 10 open local formats. 100% client-side, zero login, zero cloud upload.">
+  <meta property="og:title" content="FolioLM Exporter — Own Your NotebookLM Research">
+  <meta property="og:description" content="100% local Chrome &amp; Edge exporter for NotebookLM: Offline Interactive Mind Maps, Obsidian Vaults, CJK-safe Direct PDF, Native Word (.docx), and Anki Flashcards.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter Home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v0.9.5</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#formats" data-i18n="nav_formats">Formats</a>
+        <a href="./privacy.html" data-i18n="nav_privacy">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#install" data-i18n="nav_install">Get Extension</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">v0.9.5 · 222 KB · 100% Local · Zero Login</span>
+          </div>
+
+          <h1 data-i18n="hero_h1">Own your NotebookLM research. Offline, lossless, forever.</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Export chats, reports, interactive mind maps, flashcards, and quizzes from NotebookLM and Gemini Notebook into 10 open local formats—without cloud uploads, accounts, or broken CJK typography.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install" data-store-link="chrome" data-i18n="hero_cta_primary">Install for Chrome &amp; Edge</a>
+            <a class="btn btn-secondary" href="./privacy.html" data-i18n="hero_cta_privacy">Read Privacy Policy</a>
+          </div>
+
+          <div class="spec-strip">
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_formats_val">10 Formats</span>
+              <span class="spec-label" data-i18n="spec_formats_lbl">Vault · PDF · DOCX · HTML · SVG</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_local_val">0 Bytes Sent</span>
+              <span class="spec-label" data-i18n="spec_local_lbl">Pure client-side browser processing</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value" data-i18n="spec_domains_val">2 Domains</span>
+              <span class="spec-label" data-i18n="spec_domains_lbl">notebooklm.google.com &amp; notebook.google.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench" aria-label="Interactive export output preview">
+          <div class="workbench-header">
+            <div class="workbench-title">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span data-i18n="wb_title">FolioLM Local Output Preview</span>
+            </div>
+            <span class="workbench-badge" data-i18n="wb_badge">Live Interactive Demo</span>
+          </div>
+
+          <div class="workbench-tabs" role="tablist" aria-label="Export format previews">
+            <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-tab="mindmap" data-i18n="wb_tab_mindmap">Mind Map .html</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="obsidian" data-i18n="wb_tab_obsidian">Obsidian .zip</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="pdf" data-i18n="wb_tab_pdf">PDF</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="docx" data-i18n="wb_tab_docx">Word .docx</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-tab="anki" data-i18n="wb_tab_anki">Anki .tsv</button>
+          </div>
+
+          <div class="wb-stage">
+            <!-- Panel 1: Interactive Mind Map -->
+            <div class="wb-panel is-active" data-panel="mindmap" role="tabpanel">
+              <div class="mm-toolbar">
+                <div class="mm-controls">
+                  <button type="button" class="mm-btn" id="mm-expand-all" data-i18n="mm_expand_all">Expand All</button>
+                  <button type="button" class="mm-btn" id="mm-collapse-all" data-i18n="mm_collapse_all">Collapse All</button>
+                  <button type="button" class="mm-btn" id="mm-zoom-out" aria-label="Zoom out">−</button>
+                  <button type="button" class="mm-btn" id="mm-zoom-reset" data-i18n="mm_reset">100%</button>
+                  <button type="button" class="mm-btn" id="mm-zoom-in" aria-label="Zoom in">+</button>
+                </div>
+                <span class="mm-stats" id="mm-node-stats">Visible nodes: 13 / 13</span>
+              </div>
+
+              <div class="mm-canvas-wrap">
+                <svg id="demo-mindmap-svg" class="mm-svg" width="580" height="330" aria-label="Interactive FolioLM mind map preview"></svg>
+              </div>
+
+              <div class="mm-hint-bar">
+                <span data-i18n="mm_hint">Click any node with a count badge to collapse or expand branches—just like FolioLM's offline HTML export.</span>
+                <span class="mono" data-i18n="mm_output_tag">Standalone offline HTML · zero external scripts</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: Obsidian Vault -->
+            <div class="wb-panel" data-panel="obsidian" role="tabpanel">
+              <div class="preview-split">
+                <div class="file-tree">
+                  <div class="file-tree-title" id="pv-obsidian-tree-title">research-vault.zip</div>
+                  <ul>
+                    <li class="is-selected">00-Index.md</li>
+                    <li>01-Chat-QA.md</li>
+                    <li>02-Reports/</li>
+                    <li>03-MindMaps/</li>
+                    <li>04-Study/</li>
+                    <li>sources.json</li>
+                  </ul>
+                </div>
+                <pre class="code-view" id="pv-obsidian-code"></pre>
+              </div>
+            </div>
+
+            <!-- Panel 3: Direct Binary PDF -->
+            <div class="wb-panel" data-panel="pdf" role="tabpanel">
+              <div class="sheet-preview-wrap">
+                <div class="sheet-paper">
+                  <div class="sheet-meta">
+                    <span id="pv-pdf-meta-left">Direct Binary PDF · Auto Portrait / Landscape</span>
+                    <span id="pv-pdf-meta-right">Page 1 / 11 · CJK Ready</span>
+                  </div>
+                  <h4 id="pv-pdf-title">RAG Evaluation &amp; Retrieval Benchmarks Guide</h4>
+                  <ul id="pv-pdf-list"></ul>
+                  <table class="mini-table">
+                    <thead>
+                      <tr>
+                        <th id="pv-pdf-c1">Export Mode</th>
+                        <th id="pv-pdf-c2">Selected Items</th>
+                        <th id="pv-pdf-c3">Generated File</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td id="pv-pdf-r1c1">Merge 1 Doc</td>
+                        <td id="pv-pdf-r1c2">Chat + Report + Mind Map</td>
+                        <td class="mono" id="pv-pdf-r1c3">Notebook-Archive.pdf</td>
+                      </tr>
+                      <tr>
+                        <td id="pv-pdf-r2c1">Split (.zip)</td>
+                        <td id="pv-pdf-r2c2">4 Studio Artifacts</td>
+                        <td class="mono" id="pv-pdf-r2c3">Notebook-Archive-pdfs.zip</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Native Word .docx -->
+            <div class="wb-panel" data-panel="docx" role="tabpanel">
+              <div class="sheet-preview-wrap">
+                <div class="sheet-paper">
+                  <div class="sheet-meta">
+                    <span id="pv-docx-meta-left">Native OOXML (.docx) · Zero External Dependencies</span>
+                    <span id="pv-docx-meta-right">Word / WPS Ready</span>
+                  </div>
+                  <h4 id="pv-docx-title">Comparison Matrix — Chunking Strategies</h4>
+                  <p id="pv-docx-intro" style="margin:0 0 8px;color:var(--ink-secondary);"></p>
+                  <table class="mini-table">
+                    <thead>
+                      <tr>
+                        <th id="pv-docx-c1">Strategy</th>
+                        <th id="pv-docx-c2">Chunk Size</th>
+                        <th id="pv-docx-c3">Best Tradeoff</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td id="pv-docx-r1c1">Fixed Window</td>
+                        <td id="pv-docx-r1c2">512 tokens</td>
+                        <td id="pv-docx-r1c3">Fast indexing</td>
+                      </tr>
+                      <tr>
+                        <td id="pv-docx-r2c1">Semantic Split</td>
+                        <td id="pv-docx-r2c2">Dynamic</td>
+                        <td id="pv-docx-r2c3">Higher recall</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Anki Flashcards .tsv -->
+            <div class="wb-panel" data-panel="anki" role="tabpanel">
+              <pre class="code-view" id="pv-anki-code" style="flex:1;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="feat_kicker">Built for real notebooks</p>
+          <h2 data-i18n="feat_h2">Engineered for what other exporters break</h2>
+          <p data-i18n="feat_sub">Calibrated against live NotebookLM and Gemini Notebook DOMs—not fragile screenshots or half-parsed plain text.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <span class="cap-num">01</span>
+            <h3 data-i18n="cap1_title">Offline Interactive Mind Maps + 5 Tree Formats</h3>
+            <p data-i18n="cap1_body">Auto-expands collapsed NotebookLM branches before capture, then exports an interactive single-file HTML viewer (expand/collapse + zoom), crisp vector SVG, OPML (XMind / MindNode), Mermaid (.mmd), and Obsidian Canvas.</p>
+            <div class="cap-meta">
+              <span class="pill pill-brand">Interactive .html</span>
+              <span class="pill pill-indigo">.svg · .opml · .mmd · .canvas</span>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">02</span>
+            <h3 data-i18n="cap2_title">Multi-Select Merge or Split (.zip) + Obsidian Vault</h3>
+            <p data-i18n="cap2_body">Pick any combination of Chat Q&amp;A, Reports, Mind Maps, Flashcards, and Quizzes. Combine everything into one clean document or split into per-item files inside a .zip with 00-Index.md and [[wikilinks]].</p>
+            <div class="cap-meta">
+              <span class="pill pill-brand">Merge 1 Doc</span>
+              <span class="pill">Split .zip</span>
+              <span class="pill">00-Index.md</span>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">03</span>
+            <h3 data-i18n="cap3_title">CJK-Safe Direct PDF &amp; Native Word (.docx)</h3>
+            <p data-i18n="cap3_body">Generates binary PDF directly in-browser with clean Chinese/Japanese/Korean typography and automatic Landscape orientation for wide Mind Maps, plus real OOXML .docx with native tables, bold/italic spans, and nested lists.</p>
+            <div class="cap-meta">
+              <span class="pill pill-brand">Direct .pdf</span>
+              <span class="pill">Native .docx</span>
+              <span class="pill">CJK Safe</span>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">04</span>
+            <h3 data-i18n="cap4_title">Deep Gemini Notebook &amp; Virtualized Deck Capture</h3>
+            <p data-i18n="cap4_body">Supports both notebooklm.google.com and notebook.google.com. Automatically steps through 49+ virtualized Flashcards, recovers completed deck screens, captures 6-section Learning Guides, and preserves nested Angular lists.</p>
+            <div class="cap-meta">
+              <span class="pill pill-brand">Dual Domain</span>
+              <span class="pill">49+ Flashcards</span>
+              <span class="pill">Nested Lists</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="formats">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="fmt_kicker">10 Open Output Formats</p>
+          <h2 data-i18n="fmt_h2">Every knowledge artifact, in the format you already use</h2>
+          <p data-i18n="fmt_sub">No proprietary cloud lock-in. Every export downloads straight from browser memory to your local disk.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_format">Format</th>
+                <th data-i18n="th_ext">Output</th>
+                <th data-i18n="th_best">Best For</th>
+                <th data-i18n="th_multi">Multi-Select Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="fmt1_name">Full Notebook Bundle</strong></td>
+                <td><span class="pill pill-brand">.zip</span></td>
+                <td data-i18n="fmt1_best">Complete Obsidian Vault backup with 00-Index.md, YAML frontmatter, and [[wikilinks]]</td>
+                <td data-i18n="fmt1_multi">Packs all selected Q&amp;A, Studio artifacts, and citations into one structured .zip</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt2_name">Standalone Interactive HTML</strong></td>
+                <td><span class="pill pill-brand">.html</span></td>
+                <td data-i18n="fmt2_best">Sharing or archiving expandable/collapsible Mind Maps &amp; documents offline</td>
+                <td data-i18n="fmt2_multi">Merge into 1 HTML or split into individual .html files (.zip)</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt3_name">Direct Binary PDF</strong></td>
+                <td><span class="pill">.pdf</span></td>
+                <td data-i18n="fmt3_best">Reading, printing, and clean CJK archival with auto Portrait / Landscape layout</td>
+                <td data-i18n="fmt3_multi">Merge into 1 multi-page PDF or split into individual .pdf files (.zip)</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt4_name">Native Word Document</strong></td>
+                <td><span class="pill">.docx</span></td>
+                <td data-i18n="fmt4_best">Editing reports &amp; study guides in Microsoft Word / WPS with native tables and lists</td>
+                <td data-i18n="fmt4_multi">Merge into 1 .docx or split into individual .docx files (.zip)</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt5_name">Markdown &amp; Obsidian MD</strong></td>
+                <td><span class="pill">.md</span></td>
+                <td data-i18n="fmt5_best">Clean LaTeX ($...$), nested bullet hierarchy, and Footnote [^1] / Inline / Strip citations</td>
+                <td data-i18n="fmt5_multi">Merge into 1 .md or split into individual .md files (.zip)</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt6_name">Mind Map Vector SVG</strong></td>
+                <td><span class="pill pill-indigo">.svg</span></td>
+                <td data-i18n="fmt6_best">Lossless infinite-zoom vector graphics for Figma, slides, and high-DPI print</td>
+                <td data-i18n="fmt6_multi">Auto-packs multiple Mind Maps into a clean .zip</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt7_name">OPML / XMind Tree</strong></td>
+                <td><span class="pill pill-indigo">.opml</span></td>
+                <td data-i18n="fmt7_best">Re-editing branches natively inside XMind, MindNode, Workflowy, or Dynalist</td>
+                <td data-i18n="fmt7_multi">Auto-packs multiple .opml trees into a .zip</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt8_name">Mermaid Diagram</strong></td>
+                <td><span class="pill pill-indigo">.mmd</span></td>
+                <td data-i18n="fmt8_best">Embedding version-controlled mindmap diagrams in GitHub, Notion, or Docs</td>
+                <td data-i18n="fmt8_multi">Auto-packs multiple .mmd files into a .zip</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt9_name">Obsidian Canvas</strong></td>
+                <td><span class="pill pill-indigo">.canvas</span></td>
+                <td data-i18n="fmt9_best">Opening spatial node-and-edge maps directly in Obsidian's native Canvas view</td>
+                <td data-i18n="fmt9_multi">Auto-packs multiple .canvas files into a .zip</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fmt10_name">Anki Flashcards</strong></td>
+                <td><span class="pill">.tsv</span></td>
+                <td data-i18n="fmt10_best">Importing full 49+ Flashcard decks and Quiz Q&amp;A straight into Anki spaced repetition</td>
+                <td data-i18n="fmt10_multi">Combines selected decks or splits per quiz into tab-separated .tsv</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scope-note">
+          <span class="pill pill-amber">Note</span>
+          <div>
+            <strong data-i18n="scope_note_label">Transparent scope:</strong>
+            <span data-i18n="scope_note_text">Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio and are clearly marked as skipped rather than creating empty or broken files.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy-summary">
+      <div class="container privacy-grid">
+        <div>
+          <p class="section-kicker" data-i18n="priv_kicker">Local-first architecture</p>
+          <h2 style="margin:0 0 12px;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.18;letter-spacing:-0.025em;" data-i18n="priv_h2">Zero servers. Zero login. Minimal permissions.</h2>
+          <p style="margin:0;color:var(--ink-secondary);" data-i18n="priv_lead">
+            Your research notes often contain confidential work documents, unpublished papers, or personal study material. FolioLM was engineered with zero network backends so your content never leaves Chrome.
+          </p>
+
+          <ul class="check-list">
+            <li><span class="check-icon" aria-hidden="true">✓</span><span data-i18n="priv_b1">Zero server uploads, zero third-party analytics SDKs, zero ad pixels.</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span data-i18n="priv_b2">No account sign-up, no API keys, no remote licensing server calls.</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span data-i18n="priv_b3">Zero runtime npm dependencies—just a transparent 222 KB extension package.</span></li>
+          </ul>
+
+          <a class="btn btn-secondary" href="./privacy.html" data-i18n="priv_cta">View Full Privacy Policy →</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th data-i18n="perm_th_key">Permission / Host</th>
+                <th data-i18n="perm_th_why">Why FolioLM requests it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="inline-code">activeTab</span></td>
+                <td data-i18n="perm_activeTab">Reads the currently open NotebookLM / Gemini Notebook tab only when you click Export.</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">storage</span></td>
+                <td data-i18n="perm_storage">Stores local UI preferences and hands rendered print HTML to the local preview tab (chrome.storage.local).</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">notebooklm.google.com</span><br><span class="inline-code">notebook.google.com</span></td>
+                <td data-i18n="perm_notebook">Runs FolioLM on official NotebookLM and Gemini Notebook pages.</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">*.scf.usercontent.goog</span><br><span class="inline-code">*.googleusercontent.com</span></td>
+                <td data-i18n="perm_sandbox">Captures sandboxed Mind Map, Flashcard, and Quiz iframes rendered by Google inside Studio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="install">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="inst_kicker">Install &amp; Deploy</p>
+          <h2 data-i18n="inst_h2">Ready for Chromium browsers</h2>
+          <p data-i18n="inst_sub">Works on Google Chrome, Microsoft Edge, Brave, and Arc (Manifest V3). 10 UI languages built-in.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <h3 data-i18n="inst_store_title">Chrome Web Store &amp; Edge Add-ons</h3>
+            <p data-i18n="inst_store_desc">Official store packages are under publication review. Once live, one-click installation links will activate here automatically.</p>
+            <div class="hero-cta" style="margin-bottom:0;margin-top:8px;">
+              <a class="btn btn-primary" href="#install" data-store-link="chrome" data-i18n="inst_btn_chrome">Chrome Web Store (Coming Soon)</a>
+              <a class="btn btn-secondary" href="#install" data-store-link="edge" data-i18n="inst_btn_edge">Edge Add-ons (Coming Soon)</a>
+            </div>
+          </div>
+
+          <div class="install-card">
+            <h3 data-i18n="inst_local_title">Load Unpacked Locally (Early Access / QA)</h3>
+            <p data-i18n="inst_local_desc">Test or run FolioLM v0.9.5 right now from the local extension bundle with zero external dependencies:</p>
+            <ol class="install-steps">
+              <li data-i18n="inst_s1">Open chrome://extensions (or edge://extensions) and enable Developer Mode.</li>
+              <li data-i18n="inst_s2">Click Load unpacked and select the built dist/ folder.</li>
+              <li data-i18n="inst_s3">Open any notebook on notebooklm.google.com or notebook.google.com and click the FolioLM toolbar icon.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">FolioLM Exporter · v0.9.5 · 100% client-side browser extension. Not affiliated with Google.</span>
+      <div class="footer-links">
+        <a href="#formats" data-i18n="footer_formats">Formats</a>
+        <a href="#install" data-i18n="footer_install">Install</a>
+        <a href="./privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
