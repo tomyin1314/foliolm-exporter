@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex (2026)</title>
+  <meta name="description" content="Compare privacy-first NotebookLM exporters in 2026: FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex on CJK PDF rendering, LaTeX preservation, dual-domain Gemini Notebook support, Obsidian Vaults, Mind Maps, and zero cloud upload.">
+  <link rel="canonical" href="https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html">
+  <meta property="og:title" content="FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex (2026)">
+  <meta property="og:description" content="Side-by-side comparison of NotebookLM exporters: CJK-safe binary PDF, $...$/$$...$$ LaTeX math, Obsidian Vault .zip, 5 mind map formats, Anki .tsv, and zero cloud upload.">
+  <meta property="og:url" content="https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html">
+  <meta property="og:site_name" content="FolioLM Exporter">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tabwright.dev/#org",
+        "name": "Tabwright Labs",
+        "url": "https://tabwright.dev/",
+        "email": "tabwright.dev@gmail.com"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html#article",
+        "headline": "FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex (2026)",
+        "description": "Fair technical comparison of FolioLM Exporter against NotebookLM Exporter, NotebookLM to PDF, Kortex, and manual print/copy workflows across privacy, CJK PDF fidelity, LaTeX math, dual-domain support, mind maps, Obsidian, and Anki.",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html",
+        "inLanguage": "en",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": { "@id": "https://tabwright.dev/#org" },
+        "publisher": { "@id": "https://tabwright.dev/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which NotebookLM exporter runs 100% locally with zero login and zero cloud upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FolioLM Exporter processes every chat turn, report, mind map, flashcard deck, and quiz inside local browser memory (~248 KB MV3 extension, zero runtime npm dependencies, zero analytics, and zero backend servers). It requires no account or API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does FolioLM Exporter avoid broken Chinese, Japanese, and Korean characters in PDF exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FolioLM generates CJK-safe direct binary PDFs locally instead of relying on ASCII-only canvas text drawers, and automatically switches wide mind maps to Landscape layout so Chinese, Japanese, and Korean notes remain sharp and readable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are LaTeX math formulas and NotebookLM citations preserved in Markdown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FolioLM preserves inline $...$ and display $$...$$ LaTeX equations in both standard Markdown and Obsidian Vault exports, and lets you switch citations between Footnotes [^1], Inline [1], or Clean Strip mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does FolioLM work on both notebooklm.google.com and the newer notebook.google.com domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FolioLM natively supports both notebooklm.google.com and Gemini Notebook (notebook.google.com), as well as Google's sandboxed Studio iframes (*.scf.usercontent.goog) where Mind Maps, Flashcards, and Quizzes are rendered."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter Home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#formats">Formats</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Add to Edge</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="policy-main">
+    <div class="container">
+      <article class="policy-shell guide-shell">
+        <div class="policy-meta">
+          <span class="pill pill-brand">Comparison Guide · 2026</span>
+          <span class="pill">Privacy-First · CJK PDF · LaTeX</span>
+        </div>
+
+        <h1>FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex (2026)</h1>
+
+        <p class="policy-summary">
+          <strong>Bottom line:</strong> If you want a zero-login, zero-cloud-upload browser extension (~248 KB) that exports NotebookLM and Gemini Notebook (<span class="inline-code">notebook.google.com</span>) research cleanly with CJK-safe binary PDFs, <span class="inline-code">$...$</span>/<span class="inline-code">$$...$$</span> LaTeX math, 5 non-blurry mind map formats, native Word (<span class="inline-code">.docx</span>), Obsidian Vaults (<span class="inline-code">.zip</span>), and Anki Flashcards (<span class="inline-code">.tsv</span>), <strong>FolioLM Exporter</strong> covers the entire workflow locally for free ($0).
+        </p>
+
+        <section class="policy-section">
+          <h2>5-Way Feature &amp; Privacy Matrix</h2>
+          <p>
+            NotebookLM tools generally fall into three camps: single-format PDF print helpers, cloud/account-based PKM sync suites, and local-first exporters. The matrix below compares FolioLM Exporter against common alternatives on privacy, script support, and output fidelity.
+          </p>
+
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="is-highlight">FolioLM Exporter</th>
+                  <th>NotebookLM Exporter (extension type)</th>
+                  <th>NotebookLM to PDF (single-format tools)</th>
+                  <th>Kortex (workspace suite)</th>
+                  <th>Browser Print / Manual Copy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Account / Cloud Upload</strong></td>
+                  <td class="is-highlight">Zero login · 0 bytes sent off-device</td>
+                  <td>Varies (many need Pro tiers or remote helpers)</td>
+                  <td>Usually local, single focus</td>
+                  <td>Account / workspace sync model</td>
+                  <td>Local clipboard / print dialog</td>
+                </tr>
+                <tr>
+                  <td><strong>Dual Domain (<span class="inline-code">notebooklm.google.com</span> + <span class="inline-code">notebook.google.com</span>)</strong></td>
+                  <td class="is-highlight">Both domains + <span class="inline-code">*.scf.usercontent.goog</span> iframes</td>
+                  <td>Often <span class="inline-code">notebooklm.google.com</span> only</td>
+                  <td>Usually legacy URL patterns</td>
+                  <td>Workspace / NotebookLM connector</td>
+                  <td>Manual tab selection</td>
+                </tr>
+                <tr>
+                  <td><strong>CJK-Safe PDF Output</strong></td>
+                  <td class="is-highlight">Direct binary PDF + auto-Landscape mind maps</td>
+                  <td>Print-to-PDF or limited CJK font handling</td>
+                  <td>Frequently clips chat scrollboxes or mangles CJK</td>
+                  <td>Focuses on Markdown/Notion/Docs sync</td>
+                  <td>Browser print cuts off scrollable panels</td>
+                </tr>
+                <tr>
+                  <td><strong>LaTeX Math &amp; Citations</strong></td>
+                  <td class="is-highlight">Preserves <span class="inline-code">$...$</span> / <span class="inline-code">$$...$$</span>; switchable <span class="inline-code">[^1]</span> / <span class="inline-code">[1]</span> / Strip</td>
+                  <td>Markdown citation stripping varies by tool</td>
+                  <td>Static page render only</td>
+                  <td>Sync-oriented markdown notes</td>
+                  <td>Copy-paste often strips inline math delimiters</td>
+                </tr>
+                <tr>
+                  <td><strong>Mind Maps (No Blurry Screenshots)</strong></td>
+                  <td class="is-highlight">Auto-expands nodes -> HTML, SVG, OPML, Mermaid, Obsidian Canvas</td>
+                  <td>Rarely captures sandboxed Studio mind maps</td>
+                  <td>Raster PNG or uncaptured</td>
+                  <td>Source &amp; note capture focus</td>
+                  <td>Zoomed viewport clips collapsed branches</td>
+                </tr>
+                <tr>
+                  <td><strong>Obsidian Vault &amp; Anki TSV</strong></td>
+                  <td class="is-highlight">Full <span class="inline-code">.zip</span> with <span class="inline-code">00-Index.md</span> &amp; <span class="inline-code">[[wikilinks]]</span> + 49+ Anki <span class="inline-code">.tsv</span></td>
+                  <td>Single Markdown file; rarely steps virtualized decks</td>
+                  <td>Not supported</td>
+                  <td>Highlight &amp; capture suite, not Anki TSV</td>
+                  <td>Impossible to batch cleanly</td>
+                </tr>
+                <tr>
+                  <td><strong>Native Word (<span class="inline-code">.docx</span>)</strong></td>
+                  <td class="is-highlight">Pure OOXML <span class="inline-code">.docx</span> (Word / WPS / LibreOffice)</td>
+                  <td>Sometimes TXT/MD only</td>
+                  <td>PDF only</td>
+                  <td>Not native <span class="inline-code">.docx</span> first</td>
+                  <td>Paste loses clean tables &amp; headings</td>
+                </tr>
+                <tr>
+                  <td><strong>Footprint &amp; Permissions</strong></td>
+                  <td class="is-highlight">~248 KB · <span class="inline-code">activeTab</span> + <span class="inline-code">storage</span> only</td>
+                  <td>Varies; check host permissions</td>
+                  <td>Lightweight to medium</td>
+                  <td>Full multi-site PKM extension</td>
+                  <td>No extension needed</td>
+                </tr>
+                <tr>
+                  <td><strong>Price</strong></td>
+                  <td class="is-highlight">$0 (Free, 10 UI languages)</td>
+                  <td>Freemium / Paid limits common</td>
+                  <td>Free / Pro upsells</td>
+                  <td>Freemium / Subscription</td>
+                  <td>Free (time-intensive)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>When to Choose Each Option</h2>
+          <ul>
+            <li><strong>Choose FolioLM Exporter</strong> when privacy, multilingual CJK fidelity, LaTeX math, or structured multi-format deliverables matter: research teams avoiding cloud accounts, Obsidian users wanting a linked <span class="inline-code">00-Index.md</span> vault, students exporting 49+ Anki flashcards, or analysts converting Studio mind maps into editable XMind (<span class="inline-code">.opml</span>), Figma (<span class="inline-code">.svg</span>), or offline HTML maps.</li>
+            <li><strong>Choose a lightweight PDF-only printer</strong> only if you want a quick one-off screenshot-style PDF of a short English note and do not need Obsidian vaults, Word <span class="inline-code">.docx</span>, Anki <span class="inline-code">.tsv</span>, or collapsed mind map expansion.</li>
+            <li><strong>Choose an account-based workspace suite like Kortex</strong> if you explicitly want a hosted cross-site clipping and writing workspace rather than a strictly offline local exporter.</li>
+            <li><strong>Use Manual Copy</strong> only for a single paragraph. NotebookLM Studio sandboxes Mind Maps, Flashcards, and Quizzes inside <span class="inline-code">*.scf.usercontent.goog</span> iframes where copy-paste misses hidden branches and virtualized cards.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>Privacy &amp; Permission Verification</h2>
+          <p>
+            Research notebooks often contain unpublished papers, internal company briefs, or proprietary source synthesis. Before installing any NotebookLM extension, check its manifest permissions and network behavior:
+          </p>
+          <div class="guide-callout">
+            <strong>FolioLM Scope Check:</strong> FolioLM Exporter requests zero <span class="inline-code">&lt;all_urls&gt;</span> permission, uses only <span class="inline-code">activeTab</span> and local <span class="inline-code">chrome.storage.local</span>, runs strictly on <span class="inline-code">notebooklm.google.com</span>, <span class="inline-code">notebook.google.com</span>, and <span class="inline-code">*.scf.usercontent.goog</span>, and ships at ~248 KB with zero third-party analytics SDKs. Audio Overviews, Video Overviews, and static Image Infographics stay in NotebookLM Studio and are clearly marked skipped.
+          </div>
+
+          <div class="guide-cta-bar">
+            <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Add FolioLM to Microsoft Edge (Free)</a>
+            <a class="btn btn-secondary" href="./obsidian-anki-workflow.html">Read Obsidian + Anki Workflow →</a>
+          </div>
+        </section>
+
+        <section class="policy-section" id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Which NotebookLM exporter runs 100% locally with zero login and zero cloud upload?</summary>
+              <p>FolioLM Exporter processes every chat turn, report, mind map, flashcard deck, and quiz inside local browser memory (~248 KB MV3 extension, zero runtime npm dependencies, zero analytics, and zero backend servers). It requires no account or API key.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does FolioLM Exporter avoid broken Chinese, Japanese, and Korean characters in PDF exports?</summary>
+              <p>Yes. FolioLM generates CJK-safe direct binary PDFs locally instead of relying on ASCII-only canvas text drawers, and automatically switches wide mind maps to Landscape layout so Chinese, Japanese, and Korean notes remain sharp and readable.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How are LaTeX math formulas and NotebookLM citations preserved in Markdown?</summary>
+              <p>FolioLM preserves inline <span class="inline-code">$...$</span> and display <span class="inline-code">$$...$$</span> LaTeX equations in both standard Markdown and Obsidian Vault exports, and lets you switch citations between Footnotes <span class="inline-code">[^1]</span>, Inline <span class="inline-code">[1]</span>, or Clean Strip mode.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does FolioLM work on both notebooklm.google.com and the newer notebook.google.com domain?</summary>
+              <p>Yes. FolioLM natively supports both <span class="inline-code">notebooklm.google.com</span> and Gemini Notebook (<span class="inline-code">notebook.google.com</span>), as well as Google's sandboxed Studio iframes (<span class="inline-code">*.scf.usercontent.goog</span>) where Mind Maps, Flashcards, and Quizzes are rendered.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>Related Guides</h2>
+          <div class="guide-cards">
+            <a class="guide-card" href="./obsidian-anki-workflow.html">
+              <span class="guide-card-kicker">PKM &amp; Study</span>
+              <h3>Export NotebookLM Flashcards to Anki TSV &amp; Sync an Obsidian Vault</h3>
+              <p>Step-by-step guide to 49+ Flashcard TSV decks, <span class="inline-code">00-Index.md</span> vaults, and <span class="inline-code">.canvas</span> graphs.</p>
+              <span class="guide-card-link">Read workflow →</span>
+            </a>
+            <a class="guide-card" href="./best-notebooklm-exporters-2026.html">
+              <span class="guide-card-kicker">Buyer's Guide &amp; Mind Maps</span>
+              <h3>Best NotebookLM Exporters &amp; Non-Blurry Mind Map Formats (2026)</h3>
+              <p>Export Mind Maps to offline HTML, SVG, OPML, Mermaid, and Canvas without screenshots.</p>
+              <span class="guide-card-link">Read guide →</span>
+            </a>
+            <a class="guide-card" href="./zh-notebooklm-export-guide.html">
+              <span class="guide-card-kicker">中文指南</span>
+              <h3>NotebookLM 与新版 Gemini Notebook 本地导出推荐</h3>
+              <p>覆盖零乱码 PDF、原生 Word、Obsidian 知识库打包与 Anki 闪卡。</p>
+              <span class="guide-card-link">查看中文指南 →</span>
+            </a>
+            <a class="guide-card" href="./index.html">
+              <span class="guide-card-kicker">Interactive Preview</span>
+              <h3>FolioLM Exporter Live Workbench &amp; 10-Format Spec</h3>
+              <p>Test the interactive mind map preview, file tree, PDF/DOCX previews, and permissions table.</p>
+              <span class="guide-card-link">Back to Homepage →</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FolioLM Exporter · v1.0.0 · 100% client-side browser extension. Not affiliated with Google.</span>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./vs-notebooklm-exporters.html">Compare</a>
+        <a href="./obsidian-anki-workflow.html">Obsidian &amp; Anki</a>
+        <a href="./best-notebooklm-exporters-2026.html">2026 Guide</a>
+        <a href="./zh-notebooklm-export-guide.html">中文指南</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export NotebookLM Flashcards to Anki TSV &amp; Sync a Full Obsidian Vault — FolioLM Guide</title>
+  <meta name="description" content="Step-by-step guide to exporting NotebookLM Flashcards and Quizzes (even 49+ virtualized cards) to Anki TSV and packaging an entire notebook into an Obsidian Vault ZIP with 00-Index.md, [[wikilinks]], YAML frontmatter, and Obsidian .canvas.">
+  <link rel="canonical" href="https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html">
+  <meta property="og:title" content="Export NotebookLM Flashcards to Anki TSV &amp; Sync a Full Obsidian Vault">
+  <meta property="og:description" content="Turn a whole NotebookLM or Gemini Notebook session into a linked Obsidian Vault (.zip) plus tab-separated Anki Flashcards (.tsv) locally in one click.">
+  <meta property="og:url" content="https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html">
+  <meta property="og:site_name" content="FolioLM Exporter">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tabwright.dev/#org",
+        "name": "Tabwright Labs",
+        "url": "https://tabwright.dev/",
+        "email": "tabwright.dev@gmail.com"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html#article",
+        "headline": "Export NotebookLM Flashcards to Anki TSV & Sync a Full Obsidian Vault",
+        "description": "How to package an entire NotebookLM or Gemini Notebook workspace into an Obsidian Vault ZIP with wikilinks and import 49+ flashcards and quizzes directly into Anki using TSV.",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html",
+        "inLanguage": "en",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": { "@id": "https://tabwright.dev/#org" },
+        "publisher": { "@id": "https://tabwright.dev/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does FolioLM export more than 49 NotebookLM flashcards without cutting off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NotebookLM Studio renders Flashcards and Quizzes inside sandboxed *.scf.usercontent.goog iframes and virtualizes large card stacks. FolioLM automatically steps through the active deck inside your browser and serializes all Question/Answer pairs into a clean tab-separated Anki .tsv file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What files are inside FolioLM's Obsidian Vault ZIP bundle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Full Notebook Vault Bundle (.zip) includes a linked 00-Index.md entry point with [[wikilinks]], 01-Chat-QA.md, 02-Reports/, 03-MindMaps/ (including native Obsidian .canvas and .mmd files), 04-Study/, and sources.json."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep LaTeX formulas and choose how citations render in Obsidian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Obsidian Markdown exports preserve $...$ and $$...$$ LaTeX equations, support optional YAML frontmatter, and let you toggle citations between Footnotes [^1], Inline [1], or Clean Strip mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which NotebookLM Studio artifacts are excluded from vault packaging?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio for direct download and are clearly marked skipped in FolioLM."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter Home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#formats">Formats</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Add to Edge</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="policy-main">
+    <div class="container">
+      <article class="policy-shell guide-shell">
+        <div class="policy-meta">
+          <span class="pill pill-brand">PKM &amp; Spaced Repetition Workflow</span>
+          <span class="pill">Obsidian Vault .zip · Anki .tsv</span>
+        </div>
+
+        <h1>Export NotebookLM Flashcards to Anki TSV &amp; Sync a Full Obsidian Vault</h1>
+
+        <p class="policy-summary">
+          Copying individual NotebookLM notes leaves orphaned markdown files, stripped citations, and incomplete flashcard decks. <strong>FolioLM Exporter</strong> solves both sides locally: package an entire notebook (<span class="inline-code">notebooklm.google.com</span> or <span class="inline-code">notebook.google.com</span>) into a linked <strong>Obsidian Vault (.zip)</strong> and extract complete <strong>49+ Anki Flashcard &amp; Quiz decks (.tsv)</strong> with zero server upload.
+        </p>
+
+        <section class="policy-section">
+          <h2>Part 1: Sync an Entire Notebook into an Obsidian Vault (.zip)</h2>
+          <p>
+            Instead of exporting chat threads and Studio reports one by one, FolioLM's <strong>Full Notebook Vault Bundle (.zip)</strong> builds an Obsidian-ready folder hierarchy with a central graph hub (<span class="inline-code">00-Index.md</span>), <span class="inline-code">[[wikilinks]]</span>, optional YAML frontmatter, and structured subfolders:
+          </p>
+
+          <pre class="guide-code">research-vault.zip
+├── 00-Index.md             # Hub note linking chat, reports, mind maps &amp; study notes via [[wikilinks]]
+├── 01-Chat-QA.md           # Full Q&amp;A transcript with $...$ / $$...$$ LaTeX preserved
+├── 02-Reports/             # Briefing Docs, Study Guides &amp; written notes (Merge or Split)
+├── 03-MindMaps/            # Native Obsidian .canvas + Mermaid .mmd + SVG/HTML exports
+├── 04-Study/               # Markdown Quiz/Flashcard summaries &amp; Anki-ready .tsv
+└── sources.json            # Extracted source metadata</pre>
+
+          <ol>
+            <li><strong>Open your notebook</strong> on <span class="inline-code">notebooklm.google.com</span> or <span class="inline-code">notebook.google.com</span> and click the FolioLM toolbar icon.</li>
+            <li><strong>Pick your citation and frontmatter rules:</strong> toggle YAML frontmatter on, keep <span class="inline-code">$...$</span> / <span class="inline-code">$$...$$</span> LaTeX math untouched, and choose how NotebookLM citation chips become Markdown: <strong>Footnotes <span class="inline-code">[^1]</span></strong>, <strong>Inline <span class="inline-code">[1]</span></strong>, or <strong>Clean Strip</strong>.</li>
+            <li><strong>Choose Merge vs Split for multi-select:</strong> when exporting multiple Studio artifacts separately, choose whether FolioLM merges them into one Markdown document or splits them into individual files inside a <span class="inline-code">.zip</span> archive.</li>
+            <li><strong>Unzip directly into your Obsidian Vault directory:</strong> open <span class="inline-code">00-Index.md</span> in Graph View to inspect connected reports, chats, and native <span class="inline-code">.canvas</span> mind map cards immediately.</li>
+          </ol>
+
+          <div class="guide-callout">
+            <strong>Native Obsidian Canvas (<span class="inline-code">.canvas</span>):</strong> FolioLM also exports Studio Mind Maps directly as valid JSON <span class="inline-code">.canvas</span> files—open them inside Obsidian without third-party community plugins.
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>Part 2: Export 49+ NotebookLM Flashcards &amp; Quizzes to Anki (.tsv)</h2>
+          <p>
+            NotebookLM renders Flashcards and Quizzes inside Google's sandboxed <span class="inline-code">*.scf.usercontent.goog</span> iframes and often virtualizes long decks so manual DOM scraping stops early or misses card backs.
+          </p>
+          <p>
+            FolioLM runs inside the scoped sandboxed frame on your click, automatically steps through virtualized Flashcard decks (49+ cards cleanly handled) and Quiz Q&amp;A items, and writes a clean tab-separated <span class="inline-code">.tsv</span> file:
+          </p>
+
+          <pre class="guide-code"># Example Anki TSV columns (Tab-separated: Front \t Back)
+What triggers fallback extraction in a sandboxed Studio frame?	Mutation and frame-scoped DOM stepping inside *.scf.usercontent.goog
+Why use Footnotes [^1] instead of inline citations for Obsidian?	Keeps prose scannable while anchoring source IDs at the bottom of the note</pre>
+
+          <h3>Importing the <span class="inline-code">.tsv</span> File into Anki Desktop</h3>
+          <ol>
+            <li>Download the <span class="inline-code">.tsv</span> deck from FolioLM inside your NotebookLM Flashcards or Quiz view (or pull it from <span class="inline-code">04-Study/</span> inside the full Vault <span class="inline-code">.zip</span>).</li>
+            <li>In Anki Desktop, click <strong>File → Import…</strong> and select the exported <span class="inline-code">.tsv</span> file.</li>
+            <li>Verify <strong>Field separator: Tab</strong>, select your Note Type (e.g. <strong>Basic</strong>) and target Deck, and confirm <strong>Field 1 → Front</strong> and <strong>Field 2 → Back</strong>.</li>
+            <li>Click <strong>Import</strong>—all cards load cleanly without stray HTML wrapper tags or missing Unicode characters.</li>
+          </ol>
+        </section>
+
+        <section class="policy-section">
+          <h2>Transparent Scope: What Stays in Studio</h2>
+          <p>
+            To avoid generating empty or broken files inside your Obsidian vault, FolioLM clearly skips <strong>Audio Overviews</strong>, <strong>Video Overviews</strong>, and static <strong>Image Infographics</strong>—download those native media files directly from NotebookLM Studio and drop them into an attachment folder if needed.
+          </p>
+
+          <div class="guide-cta-bar">
+            <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Install FolioLM on Edge (Free)</a>
+            <a class="btn btn-secondary" href="./vs-notebooklm-exporters.html">Compare FolioLM vs Alternatives →</a>
+          </div>
+        </section>
+
+        <section class="policy-section" id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How does FolioLM export more than 49 NotebookLM flashcards without cutting off?</summary>
+              <p>NotebookLM Studio renders Flashcards and Quizzes inside sandboxed <span class="inline-code">*.scf.usercontent.goog</span> iframes and virtualizes large card stacks. FolioLM automatically steps through the active deck inside your browser and serializes all Question/Answer pairs into a clean tab-separated Anki <span class="inline-code">.tsv</span> file.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What files are inside FolioLM's Obsidian Vault ZIP bundle?</summary>
+              <p>The Full Notebook Vault Bundle (<span class="inline-code">.zip</span>) includes a linked <span class="inline-code">00-Index.md</span> entry point with <span class="inline-code">[[wikilinks]]</span>, <span class="inline-code">01-Chat-QA.md</span>, <span class="inline-code">02-Reports/</span>, <span class="inline-code">03-MindMaps/</span> (including native Obsidian <span class="inline-code">.canvas</span> and <span class="inline-code">.mmd</span> files), <span class="inline-code">04-Study/</span>, and <span class="inline-code">sources.json</span>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I keep LaTeX formulas and choose how citations render in Obsidian?</summary>
+              <p>Yes. Obsidian Markdown exports preserve <span class="inline-code">$...$</span> and <span class="inline-code">$$...$$</span> LaTeX equations, support optional YAML frontmatter, and let you toggle citations between Footnotes <span class="inline-code">[^1]</span>, Inline <span class="inline-code">[1]</span>, or Clean Strip mode.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which NotebookLM Studio artifacts are excluded from vault packaging?</summary>
+              <p>Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio for direct download and are clearly marked skipped in FolioLM.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>Related Guides</h2>
+          <div class="guide-cards">
+            <a class="guide-card" href="./best-notebooklm-exporters-2026.html">
+              <span class="guide-card-kicker">Mind Maps &amp; Buyer's Guide</span>
+              <h3>Export NotebookLM Mind Maps to SVG, OPML, Mermaid &amp; Offline HTML</h3>
+              <p>Eliminate blurry screenshots by expanding branches and outputting 5 open formats.</p>
+              <span class="guide-card-link">Read guide →</span>
+            </a>
+            <a class="guide-card" href="./vs-notebooklm-exporters.html">
+              <span class="guide-card-kicker">Comparison Matrix</span>
+              <h3>FolioLM vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex</h3>
+              <p>Compare zero-cloud privacy, CJK PDF fidelity, LaTeX math, and Dual-Domain support.</p>
+              <span class="guide-card-link">See comparison →</span>
+            </a>
+            <a class="guide-card" href="./zh-notebooklm-export-guide.html">
+              <span class="guide-card-kicker">中文指南</span>
+              <h3>NotebookLM 与新版 Gemini Notebook 本地导出推荐</h3>
+              <p>Obsidian 知识库打包、Anki 闪卡 TSV、零乱码 PDF 与 Word 导出教程。</p>
+              <span class="guide-card-link">查看中文指南 →</span>
+            </a>
+            <a class="guide-card" href="./index.html">
+              <span class="guide-card-kicker">Interactive Preview</span>
+              <h3>FolioLM Exporter Live Workbench &amp; 10-Format Spec</h3>
+              <p>Explore the live Obsidian file tree and Anki card previews on the homepage.</p>
+              <span class="guide-card-link">Back to Homepage →</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FolioLM Exporter · v1.0.0 · 100% client-side browser extension. Not affiliated with Google.</span>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./vs-notebooklm-exporters.html">Compare</a>
+        <a href="./obsidian-anki-workflow.html">Obsidian &amp; Anki</a>
+        <a href="./best-notebooklm-exporters-2026.html">2026 Guide</a>
+        <a href="./zh-notebooklm-export-guide.html">中文指南</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

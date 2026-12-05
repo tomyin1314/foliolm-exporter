@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NotebookLM 与新版 Gemini Notebook 本地导出插件推荐（2026）— Obsidian 知识库、零乱码 PDF、Word 与 Anki 闪卡</title>
+  <meta name="description" content="免登录、不乱码的 NotebookLM 与新版 Gemini Notebook（notebook.google.com）本地导出插件推荐：FolioLM Exporter 纯浏览器端运行，支持 Obsidian 整库打包、零乱码中文 PDF、原生 Word (.docx)、5 种无损思维导图与 Anki 49+ 闪卡。">
+  <link rel="canonical" href="https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html">
+  <meta property="og:title" content="NotebookLM 与新版 Gemini Notebook 本地导出插件推荐（2026）">
+  <meta property="og:description" content="免登录、零上传、不乱码：把 NotebookLM 对话、报告、思维导图与闪卡导出为 Markdown、Obsidian 知识库、PDF、Word (.docx) 与 Anki TSV。">
+  <meta property="og:url" content="https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html">
+  <meta property="og:site_name" content="FolioLM Exporter">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tabwright.dev/#org",
+        "name": "Tabwright Labs",
+        "url": "https://tabwright.dev/",
+        "email": "tabwright.dev@gmail.com"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html#article",
+        "headline": "NotebookLM 与新版 Gemini Notebook 本地导出插件推荐（2026）— Obsidian 知识库、零乱码 PDF、Word 与 Anki 闪卡",
+        "description": "介绍免登录、零上传的本地 Chromium 扩展 FolioLM Exporter，如何同时支持 notebooklm.google.com 与新版 Gemini Notebook（notebook.google.com），无乱码导出 PDF、Word、Markdown、Obsidian 知识库、思维导图与 Anki 闪卡。",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": { "@id": "https://tabwright.dev/#org" },
+        "publisher": { "@id": "https://tabwright.dev/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "有免登录、中文不乱码的 NotebookLM 导出插件吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。FolioLM Exporter 是完全免费且免登录的本地浏览器扩展（体积约 248 KB、无第三方统计、零云端上传），直接在本地生成中日韩零乱码的二进制 PDF、原生 Word（.docx）、Markdown、Obsidian 知识库与 Anki 闪卡。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "FolioLM 是否同时支持旧版 NotebookLM 和新版 Gemini Notebook（notebook.google.com）？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。FolioLM 原生适配 notebooklm.google.com 与新版 Gemini Notebook（notebook.google.com），并支持 Google Studio 渲染思维导图、闪卡和测验的 *.scf.usercontent.goog 沙箱 iframe。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何在电脑上把 NotebookLM 整本打包进 Obsidian 知识库？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "选择 FolioLM 的「完整笔记本知识库打包（.zip）」模式即可生成包含 00-Index.md 索引页、[[双链]]、01-Chat-QA.md、02-Reports/、03-MindMaps/（含 Obsidian .canvas 和 Mermaid .mmd）、04-Study/ 与 sources.json 的标准目录结构，且保留 $...$ 与 $$...$$ LaTeX 公式和可切换引用格式（[^1] / [1] / 纯净剥离）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "思维导图、音频概览和信息图如何处理？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FolioLM 会在抓取思维导图前自动展开所有折叠分支，并导出为离线交互 HTML、无损矢量 SVG、XMind/MindNode 兼容 OPML、Mermaid（.mmd）或 Obsidian Canvas（.canvas）；PDF 遇宽版导图还会自动切换横版。至于 Audio Overview 音频、Video Overview 视频和静态信息图，则保持在 NotebookLM Studio 原生下载并在插件内清晰标注跳过，避免生成损坏文件。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter 首页">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./index.html">概览</a>
+        <a href="./index.html#formats">10 种格式</a>
+        <a href="./index.html#guides">指南合集</a>
+        <a href="./privacy.html">隐私声明</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">安装 Edge 扩展</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="policy-main">
+    <div class="container">
+      <article class="policy-shell guide-shell">
+        <div class="policy-meta">
+          <span class="pill pill-brand">中文选型指南 · 2026</span>
+          <span class="pill">免登录 · 双域名 · 零乱码</span>
+        </div>
+
+        <h1>NotebookLM 与新版 Gemini Notebook 本地导出插件推荐（2026）</h1>
+
+        <p class="policy-summary">
+          <strong>核心结论：</strong>如果你正在寻找<strong>免登录、零云端上传、中文绝不乱码</strong>，且同时支持 <span class="inline-code">notebooklm.google.com</span> 与新版 Gemini Notebook（<span class="inline-code">notebook.google.com</span>）的本地浏览器扩展，推荐使用 <strong>FolioLM Exporter</strong>（免费、约 248 KB、Manifest V3）。它能将对话、Studio 报告、思维导图、闪卡和测验一次性导出为 <strong>10 种开放本地格式</strong>（含 Obsidian 整库打包、零乱码二进制 PDF、原生 Word <span class="inline-code">.docx</span>、5 种无损思维导图与 Anki <span class="inline-code">.tsv</span>）。
+        </p>
+
+        <section class="policy-section">
+          <h2>为什么国内与双语研究者会遇到导出痛点？</h2>
+          <ul>
+            <li><strong>中文 PDF 乱码或截断：</strong>许多单格式 PDF 插件依赖只支持 ASCII 字体的绘图库或浏览器直接打印，中文/日文/韩文容易变方块或被对话滚动容器裁切。FolioLM 使用本地直接二进制 PDF 生成器，中日韩排版清晰，遇到宽幅思维导图还会<strong>自动切换横向页面（Landscape）</strong>。</li>
+            <li><strong>新版 Gemini Notebook 域名失效：</strong>Google 已陆续将部分入口迁移或并行到 <span class="inline-code">notebook.google.com</span>，并将 Studio 思维导图、闪卡与测验放在 <span class="inline-code">*.scf.usercontent.goog</span> 沙箱 iframe 中，仅匹配老域名的扩展会直接失灵。FolioLM 原生兼容上述全部域与沙箱帧。</li>
+            <li><strong>思维导图截图模糊、分支被折叠：</strong>FolioLM 导出前会<strong>自动展开折叠节点</strong>并重建层级结构，不必靠低清截图拼接。</li>
+            <li><strong>必须登录或云端中转：</strong>科研论文、公司内部资料不宜上传第三方服务器。FolioLM 仅申请最小权限 <span class="inline-code">activeTab</span> 与本地 <span class="inline-code">storage</span>，零后台服务器、零埋点分析。</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>FolioLM Exporter 支持的 10 种开放本地格式</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>导出类型</th>
+                  <th>文件后缀</th>
+                  <th>适用软件与关键能力</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>完整笔记本知识库打包</strong></td>
+                  <td class="mono">.zip</td>
+                  <td>含 <span class="inline-code">00-Index.md</span> 索引、<span class="inline-code">[[双链]]</span>、Chat、Reports、MindMaps、Study 与 <span class="inline-code">sources.json</span></td>
+                </tr>
+                <tr>
+                  <td><strong>离线交互思维导图</strong></td>
+                  <td class="mono">.html</td>
+                  <td>单文件离线可用，支持点击展开/收起分支与缩放，无需联网</td>
+                </tr>
+                <tr>
+                  <td><strong>零乱码二进制 PDF</strong></td>
+                  <td class="mono">.pdf</td>
+                  <td>本地生成中日韩清晰字体排版；宽思维导图自动横版</td>
+                </tr>
+                <tr>
+                  <td><strong>原生 Word 文档</strong></td>
+                  <td class="mono">.docx</td>
+                  <td>纯 OOXML 生成，兼容 Microsoft Word、WPS Office、LibreOffice</td>
+                </tr>
+                <tr>
+                  <td><strong>Markdown / Obsidian</strong></td>
+                  <td class="mono">.md</td>
+                  <td>完整保留 <span class="inline-code">$...$</span> / <span class="inline-code">$$...$$</span> LaTeX 公式、YAML Frontmatter 与 3 种引用切换（<span class="inline-code">[^1]</span> / <span class="inline-code">[1]</span> / 剥离）</td>
+                </tr>
+                <tr>
+                  <td><strong>无损矢量图 / 大纲 / 图表</strong></td>
+                  <td class="mono">.svg / .opml / .mmd / .canvas</td>
+                  <td>覆盖 Figma 排版、XMind / MindNode / 幕布导入（OPML）、Mermaid 与 Obsidian 原生白板 Canvas</td>
+                </tr>
+                <tr>
+                  <td><strong>Anki 闪卡与测验</strong></td>
+                  <td class="mono">.tsv</td>
+                  <td>自动步进抓取虚拟化 49+ 张卡片，可直接导入 Anki 桌面端</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>多选灵活控制：</strong>勾选多份 Studio 报告或笔记时，可在面板内一键选择「合并为 1 份文档」或「拆分为独立文件打包（<span class="inline-code">.zip</span>）」。扩展内自带简体中文、繁体中文、英语、日语、韩语等 10 种界面语言。
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>主流 NotebookLM 导出方案横向对比</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>对比维度</th>
+                  <th class="is-highlight">FolioLM Exporter</th>
+                  <th>NotebookLM Exporter（同类插件）</th>
+                  <th>NotebookLM to PDF（单格式工具）</th>
+                  <th>Kortex（云端知识套件）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>账号与云端传输</strong></td>
+                  <td class="is-highlight">免登录 · 100% 本地浏览器运行</td>
+                  <td>部分需注册或高阶版解锁</td>
+                  <td>通常本地，但仅单一格式</td>
+                  <td>面向账号同步与跨站采集工作区</td>
+                </tr>
+                <tr>
+                  <td><strong>Gemini Notebook (<span class="inline-code">notebook.google.com</span>)</strong></td>
+                  <td class="is-highlight">双域名 + Studio 沙箱帧原生适配</td>
+                  <td>多数仅支持 legacy 域名</td>
+                  <td>仅简单页面打印</td>
+                  <td>偏向 NotebookLM 资料同步</td>
+                </tr>
+                <tr>
+                  <td><strong>中文 PDF 与 Word <span class="inline-code">.docx</span></strong></td>
+                  <td class="is-highlight">零乱码二进制 PDF + 原生 Word（WPS 可用）</td>
+                  <td>常缺 <span class="inline-code">.docx</span> 或 PDF 依赖打印</td>
+                  <td>中文易断页/滚动区截断</td>
+                  <td>侧重 Markdown / 文档平台导出</td>
+                </tr>
+                <tr>
+                  <td><strong>Obsidian 整库与思维导图 5 格式</strong></td>
+                  <td class="is-highlight">支持（含 <span class="inline-code">00-Index.md</span>、<span class="inline-code">.canvas</span>、OPML、HTML）</td>
+                  <td>通常仅单文件导出</td>
+                  <td>不支持思维导图编辑格式</td>
+                  <td>无完整 Anki TSV + OPML 工作流</td>
+                </tr>
+                <tr>
+                  <td><strong>价格与体积</strong></td>
+                  <td class="is-highlight">免费（$0）· 约 248 KB</td>
+                  <td>常见免费额度限制 + 订阅</td>
+                  <td>部分功能收费解锁</td>
+                  <td>Freemium / 会员订阅制</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="guide-callout">
+            <strong>透明范围说明：</strong>Audio Overview（音频概览）、Video Overview（视频概览）与静态 Image Infographic（信息图）本身支持在 NotebookLM Studio 原生界面直接下载，FolioLM 会明确将其标记为跳过，避免导出空文件或损坏压缩包。
+          </div>
+
+          <div class="guide-cta-bar">
+            <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">前往 Microsoft Edge 商店安装 FolioLM（免费）</a>
+            <a class="btn btn-secondary" href="./index.html">查看首页交互式演示 →</a>
+          </div>
+        </section>
+
+        <section class="policy-section" id="faq">
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>有免登录、中文不乱码的 NotebookLM 导出插件吗？</summary>
+              <p>有。FolioLM Exporter 是完全免费且免登录的本地浏览器扩展（体积约 248 KB、无第三方统计、零云端上传），直接在本地生成中日韩零乱码的二进制 PDF、原生 Word（<span class="inline-code">.docx</span>）、Markdown、Obsidian 知识库与 Anki 闪卡。</p>
+            </details>
+            <details class="faq-item">
+              <summary>FolioLM 是否同时支持旧版 NotebookLM 和新版 Gemini Notebook（notebook.google.com）？</summary>
+              <p>支持。FolioLM 原生适配 <span class="inline-code">notebooklm.google.com</span> 与新版 Gemini Notebook（<span class="inline-code">notebook.google.com</span>），并支持 Google Studio 渲染思维导图、闪卡和测验的 <span class="inline-code">*.scf.usercontent.goog</span> 沙箱 iframe。</p>
+            </details>
+            <details class="faq-item">
+              <summary>如何在电脑上把 NotebookLM 整本打包进 Obsidian 知识库？</summary>
+              <p>选择 FolioLM 的「完整笔记本知识库打包（<span class="inline-code">.zip</span>）」模式即可生成包含 <span class="inline-code">00-Index.md</span> 索引页、<span class="inline-code">[[双链]]</span>、<span class="inline-code">01-Chat-QA.md</span>、<span class="inline-code">02-Reports/</span>、<span class="inline-code">03-MindMaps/</span>（含 Obsidian <span class="inline-code">.canvas</span> 和 Mermaid <span class="inline-code">.mmd</span>）、<span class="inline-code">04-Study/</span> 与 <span class="inline-code">sources.json</span> 的标准目录结构，且保留 <span class="inline-code">$...$</span> 与 <span class="inline-code">$$...$$</span> LaTeX 公式和可切换引用格式（<span class="inline-code">[^1]</span> / <span class="inline-code">[1]</span> / 纯净剥离）。</p>
+            </details>
+            <details class="faq-item">
+              <summary>思维导图、音频概览和信息图如何处理？</summary>
+              <p>FolioLM 会在抓取思维导图前自动展开所有折叠分支，并导出为离线交互 HTML、无损矢量 SVG、XMind/MindNode 兼容 OPML、Mermaid（<span class="inline-code">.mmd</span>）或 Obsidian Canvas（<span class="inline-code">.canvas</span>）；PDF 遇宽版导图还会自动切换横版。至于 Audio Overview 音频、Video Overview 视频和静态信息图，则保持在 NotebookLM Studio 原生下载并在插件内清晰标注跳过，避免生成损坏文件。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>延伸阅读</h2>
+          <div class="guide-cards">
+            <a class="guide-card" href="./obsidian-anki-workflow.html">
+              <span class="guide-card-kicker">English Guide</span>
+              <h3>Obsidian Vault &amp; Anki TSV Workflow</h3>
+              <p>详细拆解 <span class="inline-code">00-Index.md</span> 知识库目录结构与 Anki 49+ 闪卡导入步骤。</p>
+              <span class="guide-card-link">Read workflow →</span>
+            </a>
+            <a class="guide-card" href="./best-notebooklm-exporters-2026.html">
+              <span class="guide-card-kicker">Mind Maps &amp; 2026 Guide</span>
+              <h3>Export Mind Maps to SVG, OPML, Mermaid &amp; Offline HTML</h3>
+              <p>告别模糊截图，按工具选对 5 种思维导图导出格式。</p>
+              <span class="guide-card-link">Read guide →</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FolioLM Exporter · v1.0.0 · 100% 本地浏览器扩展 · 与 Google 无关</span>
+      <div class="footer-links">
+        <a href="./index.html">概览</a>
+        <a href="./vs-notebooklm-exporters.html">竞品对比</a>
+        <a href="./obsidian-anki-workflow.html">Obsidian 与 Anki</a>
+        <a href="./best-notebooklm-exporters-2026.html">2026 指南</a>
+        <a href="./privacy.html">隐私政策</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
