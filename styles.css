@@ -997,6 +997,38 @@ pre,
   color: var(--ink-primary);
 }
 
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: 16px 20px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-primary);
+  list-style: none;
+}
+
+.faq-item summary::marker,
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
 /* Footer */
 .site-footer {
   padding: 28px 0 40px;

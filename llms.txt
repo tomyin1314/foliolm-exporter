@@ -1,0 +1,31 @@
+# FolioLM Exporter
+
+> Zero-login, 100% client-side Chrome and Microsoft Edge MV3 extension (<300 KB, zero runtime npm dependencies) to export NotebookLM (notebooklm.google.com) and Gemini Notebook (notebook.google.com) chats, Studio reports, interactive mind maps, flashcards, and quizzes into 10 open local formats.
+
+FolioLM Exporter (`v1.0.0`, developed by Tabwright Labs) processes all notebook content strictly inside local browser memory—no login, no backend server, no analytics, and zero cloud upload. It runs across 10 built-in UI languages (`en`, `zh_CN`, `zh_TW`, `ja`, `ko`, `de`, `es`, `fr`, `it`, `pt_BR`) and requests only `activeTab` and `storage` permissions plus content-script access scoped to `notebooklm.google.com`, `notebook.google.com`, and `*.scf.usercontent.goog` (sandboxed Studio iframes).
+
+## Supported Export Formats (10 Open Local Formats)
+
+- Full Notebook Vault Bundle (`.zip`): exports Chat Q&A, Studio Reports, Learning Guides, Mind Maps, Flashcards, Quizzes, and Sources list with Obsidian-ready `00-Index.md` and `[[wikilinks]]`.
+- Offline Interactive Mind Map (`.html`): auto-expands collapsed branches and writes a standalone single-file HTML viewer with expand/collapse and zoom offline.
+- Vector SVG (`.svg`): lossless zoomable vector mind map for Figma, slides, and high-DPI print.
+- OPML (`.opml`): hierarchical tree ready for re-editing in XMind, MindNode, Workflowy, or Dynalist.
+- Mermaid Diagram (`.mmd`): text-based graph syntax for GitHub, Notion, and Docs.
+- Obsidian Canvas (`.canvas`): native node-and-edge JSON canvas for Obsidian.
+- CJK-Safe Direct Binary PDF (`.pdf`): crisp local Chinese/Japanese/Korean typography with auto-Landscape mode for wide Mind Maps.
+- Native Word Document (`.docx`): pure TypeScript OOXML generator with native headings, tables, bold/italic spans, and nested lists for Word, WPS, and LibreOffice.
+- Markdown & Obsidian Markdown (`.md`): preserves `$...$` and `$$...$$` LaTeX math, multi-level lists, optional YAML frontmatter, and switchable citations (`Footnotes [^1]`, `Inline [1]`, or `Clean Strip`).
+- Anki Flashcards & Quizzes (`.tsv`): steps through virtualized 49+ Flashcard decks cleanly into tab-separated Anki import files.
+
+## Multi-Select & Transparent Scope
+
+- Multi-Select Strategy: selecting 2+ Studio items supports either "Merge into 1 Document" or "Split into Individual Files (`.zip`)" across PDF, Word, Markdown, and Obsidian.
+- Excluded Native Media: Audio Overviews, Video Overviews, and static Image Infographics remain native in NotebookLM Studio and are marked skipped rather than generating broken files.
+
+## Links & Store Listings
+
+- [FolioLM Exporter Homepage](https://tomyin1314.github.io/foliolm-exporter/): features, 10-format matrix, permissions table, interactive Mind Map preview, and FAQ
+- [Microsoft Edge Add-ons Listing](https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn)
+- [Privacy Policy](https://tomyin1314.github.io/foliolm-exporter/privacy.html)
+- [GitHub Repository & Support](https://github.com/tomyin1314/foliolm-exporter)
+- Contact: tabwright.dev@gmail.com

@@ -5,11 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FolioLM Exporter — Local NotebookLM &amp; Gemini Notebook Exporter</title>
   <meta name="description" content="Export NotebookLM and Gemini Notebook chats, reports, interactive mind maps, flashcards, and quizzes into 10 open local formats. 100% client-side, zero login, zero cloud upload.">
+  <link rel="canonical" href="https://tomyin1314.github.io/foliolm-exporter/">
   <meta property="og:title" content="FolioLM Exporter — Own Your NotebookLM Research">
   <meta property="og:description" content="100% local Chrome &amp; Edge exporter for NotebookLM: Offline Interactive Mind Maps, Obsidian Vaults, CJK-safe Direct PDF, Native Word (.docx), and Anki Flashcards.">
+  <meta property="og:url" content="https://tomyin1314.github.io/foliolm-exporter/">
+  <meta property="og:site_name" content="FolioLM Exporter">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tabwright.dev/#org",
+        "name": "Tabwright Labs",
+        "url": "https://tabwright.dev/",
+        "email": "tabwright.dev@gmail.com"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/#webpage",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/",
+        "name": "FolioLM Exporter — Local NotebookLM & Gemini Notebook Exporter",
+        "description": "Export NotebookLM and Gemini Notebook chats, reports, interactive mind maps, flashcards, and quizzes into 10 open local formats. 100% client-side, zero login, zero cloud upload.",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://tabwright.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "FolioLM Exporter",
+        "alternateName": ["FolioLM", "FolioLM NotebookLM Exporter"],
+        "softwareVersion": "1.0.0",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/",
+        "description": "Zero-login, 100% client-side Chrome and Microsoft Edge MV3 extension (<300 KB) for lossless local export of NotebookLM (notebooklm.google.com) and Gemini Notebook (notebook.google.com) chats, Studio reports, interactive mind maps, flashcards, and quizzes into 10 open formats.",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Google Chrome, Microsoft Edge, Brave, Arc",
+        "downloadUrl": "https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn",
+        "sameAs": [
+          "https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn",
+          "https://github.com/tomyin1314/foliolm-exporter"
+        ],
+        "publisher": { "@id": "https://tabwright.dev/#org" },
+        "offers": {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Full-Notebook Batch Bundle (.zip) with 00-Index.md and Obsidian [[wikilinks]]",
+          "Offline Interactive Mind Map (.html) with expand/collapse and zoom",
+          "4 Mind Map Engineering Formats: SVG, OPML (XMind/MindNode), Mermaid (.mmd), and Obsidian Canvas (.canvas)",
+          "CJK-safe Direct Binary PDF (.pdf) with automatic Landscape orientation for wide Mind Maps",
+          "Native Word (.docx) OOXML export compatible with Word, WPS, and LibreOffice",
+          "Markdown & Obsidian Markdown (.md) preserving LaTeX equations ($...$/$$...$$) and switchable citations ([^1]/[1]/Strip)",
+          "Full 49+ Anki Flashcards and Quiz Q&A export (.tsv)",
+          "Dual-domain support: notebooklm.google.com and notebook.google.com",
+          "Zero login, zero telemetry, 100% local execution across 10 UI languages"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What formats can FolioLM Exporter export from NotebookLM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FolioLM supports 10 open local formats: Full Notebook Vault Bundle (.zip with 00-Index.md & [[wikilinks]]), Offline Interactive Mind Map (.html), Direct Binary CJK-safe PDF (.pdf), Native Word (.docx), Markdown & Obsidian Markdown (.md), Vector SVG (.svg), OPML (.opml), Mermaid (.mmd), Obsidian Canvas (.canvas), and Anki Flashcards/Quiz (.tsv)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does FolioLM support both NotebookLM and Gemini Notebook (notebook.google.com)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FolioLM runs natively on both notebooklm.google.com and notebook.google.com (Gemini Notebook), plus Google's sandboxed Studio frames (*.scf.usercontent.goog) for Mind Maps, Flashcards, and Quizzes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does FolioLM export mind maps without blurry screenshots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before capturing, FolioLM automatically expands collapsed branches and reconstructs the D3/SVG hierarchy into 5 editable or interactive formats: standalone offline Interactive HTML, lossless vector SVG, OPML for XMind/MindNode/Workflowy, Mermaid (.mmd), and Obsidian Canvas (.canvas)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does FolioLM preserve CJK characters in PDF, LaTeX math, and inline citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Its in-browser PDF generator handles Chinese, Japanese, and Korean typography cleanly with automatic Landscape mode for wide mind maps. Markdown and Obsidian exports preserve $...$ and $$...$$ LaTeX equations and let you switch between Footnotes [^1], Inline [1], or Clean Strip citations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is FolioLM free and safe to use without an account or cloud upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FolioLM is free (~248 KB, zero runtime npm dependencies), requires no login or API key, contains zero analytics, requests only minimal activeTab and local storage permissions, and performs 100% of parsing and file generation locally inside your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which NotebookLM Studio items are excluded from export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio for direct download there and are clearly marked as skipped rather than producing empty or broken export files."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -439,6 +552,41 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="faq_kicker">Questions</p>
+          <h2 data-i18n="faq_h2">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq_q1">What formats can FolioLM Exporter export from NotebookLM?</summary>
+            <p data-i18n="faq_a1">FolioLM supports 10 open local formats: Full Notebook Vault Bundle (.zip with 00-Index.md &amp; [[wikilinks]]), Offline Interactive Mind Map (.html), Direct Binary CJK-safe PDF (.pdf), Native Word (.docx), Markdown &amp; Obsidian Markdown (.md), Vector SVG (.svg), OPML (.opml), Mermaid (.mmd), Obsidian Canvas (.canvas), and Anki Flashcards/Quiz (.tsv).</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_q2">Does FolioLM support both NotebookLM and Gemini Notebook (notebook.google.com)?</summary>
+            <p data-i18n="faq_a2">Yes. FolioLM runs natively on both notebooklm.google.com and notebook.google.com (Gemini Notebook), plus Google's sandboxed Studio frames (*.scf.usercontent.goog) for Mind Maps, Flashcards, and Quizzes.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_q3">How does FolioLM export mind maps without blurry screenshots?</summary>
+            <p data-i18n="faq_a3">Before capturing, FolioLM automatically expands collapsed branches and reconstructs the D3/SVG hierarchy into 5 editable or interactive formats: standalone offline Interactive HTML, lossless vector SVG, OPML for XMind/MindNode/Workflowy, Mermaid (.mmd), and Obsidian Canvas (.canvas).</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_q4">Does FolioLM preserve CJK characters in PDF, LaTeX math, and inline citations?</summary>
+            <p data-i18n="faq_a4">Yes. Its in-browser PDF generator handles Chinese, Japanese, and Korean typography cleanly with automatic Landscape mode for wide mind maps. Markdown and Obsidian exports preserve $...$ and $$...$$ LaTeX equations and let you switch between Footnotes [^1], Inline [1], or Clean Strip citations.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_q5">Is FolioLM free and safe to use without an account or cloud upload?</summary>
+            <p data-i18n="faq_a5">Yes. FolioLM is free (~248 KB, zero runtime npm dependencies), requires no login or API key, contains zero analytics, requests only minimal activeTab and local storage permissions, and performs 100% of parsing and file generation locally inside your browser.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq_q6">Which NotebookLM Studio items are excluded from export?</summary>
+            <p data-i18n="faq_a6">Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio for direct download there and are clearly marked as skipped rather than producing empty or broken export files.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -446,7 +594,9 @@
       <span data-i18n="footer_copy">FolioLM Exporter · v1.0.0 · 100% client-side browser extension. Not affiliated with Google.</span>
       <div class="footer-links">
         <a href="#formats" data-i18n="footer_formats">Formats</a>
+        <a href="#faq" data-i18n="footer_faq">FAQ</a>
         <a href="#install" data-i18n="footer_install">Install</a>
+        <a href="./llms.txt">llms.txt</a>
         <a href="./privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
         <a href="https://github.com/tomyin1314/foliolm-exporter/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_support">Support</a>
       </div>

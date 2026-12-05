@@ -22,6 +22,7 @@
       footer_privacy: "Privacy Policy",
       footer_support: "Support",
       footer_formats: "Formats",
+      footer_faq: "FAQ",
       footer_install: "Install",
 
       // Hero
@@ -181,7 +182,27 @@
         "FolioLM Exporter adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements. Because FolioLM performs all processing locally and transmits zero user data off-device, user data is never sold to third parties, never transferred for advertising or lending/creditworthiness purposes, and never used to train external AI models.",
       pol_s6_h2: "6. Changes & Contact",
       pol_s6_p1:
-        "If permissions or privacy practices ever change in a future release, this Privacy Policy will be updated with a revised effective date prior to publishing the new extension version. For privacy inquiries or bug reports, please reach out via the extension's official store support tab or project repository."
+        "If permissions or privacy practices ever change in a future release, this Privacy Policy will be updated with a revised effective date prior to publishing the new extension version. For privacy inquiries or bug reports, please reach out via the extension's official store support tab or project repository.",
+      faq_kicker: "Questions",
+      faq_h2: "Frequently Asked Questions",
+      faq_q1: "What formats can FolioLM Exporter export from NotebookLM?",
+      faq_a1:
+        "FolioLM supports 10 open local formats: Full Notebook Vault Bundle (.zip with 00-Index.md & [[wikilinks]]), Offline Interactive Mind Map (.html), Direct Binary CJK-safe PDF (.pdf), Native Word (.docx), Markdown & Obsidian Markdown (.md), Vector SVG (.svg), OPML (.opml), Mermaid (.mmd), Obsidian Canvas (.canvas), and Anki Flashcards/Quiz (.tsv).",
+      faq_q2: "Does FolioLM support both NotebookLM and Gemini Notebook (notebook.google.com)?",
+      faq_a2:
+        "Yes. FolioLM runs natively on both notebooklm.google.com and notebook.google.com (Gemini Notebook), plus Google's sandboxed Studio frames (*.scf.usercontent.goog) for Mind Maps, Flashcards, and Quizzes.",
+      faq_q3: "How does FolioLM export mind maps without blurry screenshots?",
+      faq_a3:
+        "Before capturing, FolioLM automatically expands collapsed branches and reconstructs the D3/SVG hierarchy into 5 editable or interactive formats: standalone offline Interactive HTML, lossless vector SVG, OPML for XMind/MindNode/Workflowy, Mermaid (.mmd), and Obsidian Canvas (.canvas).",
+      faq_q4: "Does FolioLM preserve CJK characters in PDF, LaTeX math, and inline citations?",
+      faq_a4:
+        "Yes. Its in-browser PDF generator handles Chinese, Japanese, and Korean typography cleanly with automatic Landscape mode for wide mind maps. Markdown and Obsidian exports preserve $...$ and $$...$$ LaTeX equations and let you switch between Footnotes [^1], Inline [1], or Clean Strip citations.",
+      faq_q5: "Is FolioLM free and safe to use without an account or cloud upload?",
+      faq_a5:
+        "Yes. FolioLM is free (~248 KB, zero runtime npm dependencies), requires no login or API key, contains zero analytics, requests only minimal activeTab and local storage permissions, and performs 100% of parsing and file generation locally inside your browser.",
+      faq_q6: "Which NotebookLM Studio items are excluded from export?",
+      faq_a6:
+        "Audio Overviews, Video Overviews, and static Image Infographics remain native inside NotebookLM Studio for direct download there and are clearly marked as skipped rather than producing empty or broken export files."
     },
     zh: {
       // Navigation & shared
@@ -194,6 +215,7 @@
       footer_privacy: "隐私政策",
       footer_support: "问题反馈",
       footer_formats: "支持格式",
+      footer_faq: "常见问题",
       footer_install: "安装方式",
 
       // Hero
@@ -353,7 +375,27 @@
         "FolioLM Exporter 严格遵守 Chrome Web Store 用户数据政策（含「有限使用 / Limited Use」条款）。由于所有处理均在设备本地完成且零数据外传，用户数据绝不会被出售给第三方，绝不会用于广告投放或信用评估，也绝不会被用于训练任何外部 AI 模型。",
       pol_s6_h2: "6. 政策更新与联系方式",
       pol_s6_p1:
-        "若未来版本涉及权限或隐私实践调整，我们将在发布新版本前更新本隐私政策及生效日期。如有隐私咨询或问题反馈，请通过扩展商店官方支持页或项目仓库与我们联系。"
+        "若未来版本涉及权限或隐私实践调整，我们将在发布新版本前更新本隐私政策及生效日期。如有隐私咨询或问题反馈，请通过扩展商店官方支持页或项目仓库与我们联系。",
+      faq_kicker: "常见问题",
+      faq_h2: "常见问题解答",
+      faq_q1: "FolioLM 支持从 NotebookLM 导出哪些本地格式？",
+      faq_a1:
+        "支持 10 种开放本地格式：整本知识库打包（.zip，含 00-Index.md 与 Obsidian [[双链]]）、离线可交互思维导图（.html）、中日韩不乱码直出 PDF（.pdf）、原生 Word（.docx）、Markdown / Obsidian MD（.md）、矢量 SVG（.svg）、OPML（.opml）、Mermaid（.mmd）、Obsidian Canvas（.canvas）以及 Anki 闪卡/测验（.tsv）。",
+      faq_q2: "同时支持经典 NotebookLM 和新版 Gemini Notebook（notebook.google.com）吗？",
+      faq_a2:
+        "支持。FolioLM 原生适配 notebooklm.google.com 与 notebook.google.com 双域名，并支持读取 Google 沙箱框架（*.scf.usercontent.goog）中的可交互思维导图、闪卡与测验。",
+      faq_q3: "导出思维导图不是截图吗？能不能在 XMind / Obsidian 里继续编辑？",
+      faq_a3:
+        "不是模糊截图。FolioLM 导出前会自动展开折叠分支，并把 D3/SVG 层级树无损重建为 5 种工程/交互格式：单文件离线交互 HTML、无损矢量 SVG、支持 XMind/MindNode/幕布再编辑的 OPML、Mermaid（.mmd）和 Obsidian Canvas（.canvas）。",
+      faq_q4: "导出的 PDF 会不会中文乱码？Markdown 能保留公式和引用吗？",
+      faq_a4:
+        "不会乱码。本地二进制 PDF 渲染器原生支持中文与日韩排版，遇到宽幅导图还会自动切为横向页面。Markdown 与 Obsidian 格式会完整保留 $...$ 与 $$...$$ LaTeX 公式，并支持脚注 [^1] / 行内 [1] / 清除引用三种引用模式切换。",
+      faq_q5: "FolioLM 免费吗？用它需要登录或把笔记上传到服务器吗？",
+      faq_a5:
+        "完全免费（约 248 KB、零运行时第三方依赖），无需注册或登录，不含任何统计埋点；仅申请 activeTab 与本地 storage 最小权限，100% 在浏览器本地完成解析与下载。",
+      faq_q6: "哪些 Studio 内容不会包含在导出包里？",
+      faq_a6:
+        "Audio Overviews（音频概览）、Video Overviews（视频概览）以及静态图片信息图需在 NotebookLM Studio 原生界面直接下载，FolioLM 会在界面上明确提示已跳过，避免导出空文件或损坏文件。"
     }
   };
 
