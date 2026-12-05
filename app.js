@@ -4,7 +4,7 @@
    * listings are live. Leave empty string "" to scroll smoothly to #install.
    */
   const SITE_CONFIG = {
-    version: "v0.9.5",
+    version: "v1.0.0",
     chromeStoreUrl: "",
     edgeStoreUrl: "",
     githubUrl: "https://github.com/tomyin1314/foliolm-exporter"
@@ -18,14 +18,14 @@
       nav_privacy: "Privacy",
       nav_home: "Overview",
       nav_install: "Get Extension",
-      footer_copy: "FolioLM Exporter · v0.9.5 · 100% client-side browser extension. Not affiliated with Google.",
+      footer_copy: "FolioLM Exporter · v1.0.0 · 100% client-side browser extension. Not affiliated with Google.",
       footer_privacy: "Privacy Policy",
       footer_support: "Support",
       footer_formats: "Formats",
       footer_install: "Install",
 
       // Hero
-      hero_eyebrow: "v0.9.5 · 222 KB · 100% Local · Zero Login",
+      hero_eyebrow: "v1.0.0 · 222 KB · 100% Local · Zero Login",
       hero_h1: "Own your NotebookLM research. Offline, lossless, forever.",
       hero_lead:
         "Export chats, reports, interactive mind maps, flashcards, and quizzes from NotebookLM and Gemini Notebook into 10 open local formats—without cloud uploads, accounts, or broken CJK typography.",
@@ -139,7 +139,7 @@
       inst_btn_chrome_live: "Add to Chrome",
       inst_btn_edge_live: "Add to Edge",
       inst_local_title: "Load Unpacked Locally (Early Access / QA)",
-      inst_local_desc: "Test or run FolioLM v0.9.5 right now from the local extension bundle with zero external dependencies:",
+      inst_local_desc: "Test or run FolioLM v1.0.0 right now from the local extension bundle with zero external dependencies:",
       inst_s1: "Open chrome://extensions (or edge://extensions) and enable Developer Mode.",
       inst_s2: "Click Load unpacked and select the built dist/ folder.",
       inst_s3: "Open any notebook on notebooklm.google.com or notebook.google.com and click the FolioLM toolbar icon.",
@@ -148,7 +148,7 @@
       pol_back: "← Back to FolioLM",
       pol_title: "Privacy Policy — FolioLM Exporter",
       pol_effective: "Effective Date: December 5, 2026",
-      pol_version: "Extension Version: v0.9.5 (MV3)",
+      pol_version: "Extension Version: v1.0.0 (MV3)",
       pol_summary:
         "Short version: FolioLM Exporter runs 100% locally inside your browser. We do not collect, transmit, store, sell, or analyze your notebooks, prompts, notes, mind maps, or exported files on any server.",
       pol_s1_h2: "1. Scope & Architecture",
@@ -171,7 +171,7 @@
       pol_s3_l2_v: "Used solely on your local device to temporarily pass rendered Print/PDF HTML to FolioLM's local preview page (print.html) and to store lightweight local preferences (such as selected export options, export count, and UI banner dismissal state). Nothing in storage is synced to external servers.",
       pol_s3_l3_k: "Host Access (notebooklm.google.com, notebook.google.com):",
       pol_s3_l3_v: "Allows FolioLM's content script to discover exportable items (Chat Q&A, Studio artifacts, Notes) inside your open NotebookLM / Gemini Notebook tab.",
-      pol_s3_l4_k: "Sandboxed Frame Host Access (*.scf.usercontent.goog, *.googleusercontent.com):",
+      pol_s3_l4_k: "Sandboxed Frame Scope (*.scf.usercontent.goog):",
       pol_s3_l4_v: "NotebookLM renders interactive Mind Maps, Flashcards, and Quizzes inside Google-hosted sandboxed iframes. Scoped frame access allows FolioLM to read those rendered interactive artifacts locally when you trigger an export—without granting access to unrelated websites.",
       pol_s4_h2: "4. Data Retention & Deletion",
       pol_s4_p1:
@@ -190,14 +190,14 @@
       nav_privacy: "隐私政策",
       nav_home: "产品主页",
       nav_install: "获取扩展",
-      footer_copy: "FolioLM Exporter · v0.9.5 · 100% 本地运行的浏览器扩展，与 Google 无隶属关系。",
+      footer_copy: "FolioLM Exporter · v1.0.0 · 100% 本地运行的浏览器扩展，与 Google 无隶属关系。",
       footer_privacy: "隐私政策",
       footer_support: "问题反馈",
       footer_formats: "支持格式",
       footer_install: "安装方式",
 
       // Hero
-      hero_eyebrow: "v0.9.5 · 仅 222 KB · 100% 本地处理 · 免登录",
+      hero_eyebrow: "v1.0.0 · 仅 222 KB · 100% 本地处理 · 免登录",
       hero_h1: "把 NotebookLM 的研究沉淀，无损归档到本地。",
       hero_lead:
         "一键导出 NotebookLM 与 Gemini Notebook 中的对话、报告、可交互思维导图、闪卡与测验为 10 种开放本地格式——无需上传云端、无需注册账号、中文排版零乱码。",
@@ -311,7 +311,7 @@
       inst_btn_chrome_live: "前往 Chrome 商店安装",
       inst_btn_edge_live: "前往 Edge 商店安装",
       inst_local_title: "本地加载体验版（抢先测试 / 自用）",
-      inst_local_desc: "无需等待商店审核，可直接从本地构建目录加载 FolioLM v0.9.5：",
+      inst_local_desc: "无需等待商店审核，可直接从本地构建目录加载 FolioLM v1.0.0：",
       inst_s1: "在浏览器打开 chrome://extensions（或 edge://extensions）并开启「开发者模式」。",
       inst_s2: "点击「加载已解压的扩展程序」，选择项目中的 dist/ 目录。",
       inst_s3: "打开任意 notebooklm.google.com 或 notebook.google.com 笔记本，点击右上角 FolioLM 图标即可导出。",
@@ -320,7 +320,7 @@
       pol_back: "← 返回 FolioLM 主页",
       pol_title: "隐私政策 — FolioLM Exporter",
       pol_effective: "生效日期：2026 年 12 月 5 日",
-      pol_version: "适用版本：v0.9.5 (Manifest V3)",
+      pol_version: "适用版本：v1.0.0 (Manifest V3)",
       pol_summary:
         "一句话总结：FolioLM Exporter 100% 在你的本地浏览器中运行。我们不会在任何服务器上收集、传输、存储、出售或分析你的笔记本、提问、笔记、思维导图或导出文件。",
       pol_s1_h2: "1. 适用范围与运行架构",
@@ -343,7 +343,7 @@
       pol_s3_l2_v: "仅在你的本地设备使用，用于向扩展本地预览页（print.html）临时传递排版好的打印/PDF HTML，并保存轻量本地偏好（如导出选项、本地导出计数与评分提示折叠状态），不会同步至任何外部服务器。",
       pol_s3_l3_k: "站点访问权限（notebooklm.google.com、notebook.google.com）：",
       pol_s3_l3_v: "允许内容脚本在你打开的 NotebookLM / Gemini Notebook 页面中识别可导出的对话、Studio 产物与笔记列表。",
-      pol_s3_l4_k: "沙箱框架访问权限（*.scf.usercontent.goog、*.googleusercontent.com）：",
+      pol_s3_l4_k: "沙箱框架作用域（*.scf.usercontent.goog）：",
       pol_s3_l4_v: "NotebookLM 将可交互思维导图、闪卡与测验渲染在 Google 托管的沙箱 iframe 中。限定该框架域名使 FolioLM 能在你触发导出时于本地提取这些交互内容，同时绝不请求访问无关网站。",
       pol_s4_h2: "4. 数据保留与删除",
       pol_s4_p1:
@@ -435,7 +435,7 @@
         '<span class="code-muted">---</span>\n' +
         '<span class="code-accent">title:</span> "LLM Inference &amp; RAG Study Notes"\n' +
         '<span class="code-accent">source:</span> "https://notebooklm.google.com/notebook/..."\n' +
-        '<span class="code-accent">exported_by:</span> "FolioLM Exporter v0.9.5"\n' +
+        '<span class="code-accent">exported_by:</span> "FolioLM Exporter v1.0.0"\n' +
         '<span class="code-accent">tags:</span> [notebooklm, research, local-archive]\n' +
         '<span class="code-muted">---</span>\n\n' +
         '<span class="code-indigo"># 00-Index</span>\n' +
@@ -480,7 +480,7 @@
         '<span class="code-muted">---</span>\n' +
         '<span class="code-accent">title:</span> "大模型推理与 RAG 研究笔记"\n' +
         '<span class="code-accent">source:</span> "https://notebooklm.google.com/notebook/..."\n' +
-        '<span class="code-accent">exported_by:</span> "FolioLM Exporter v0.9.5"\n' +
+        '<span class="code-accent">exported_by:</span> "FolioLM Exporter v1.0.0"\n' +
         '<span class="code-accent">tags:</span> [notebooklm, obsidian, 本地归档]\n' +
         '<span class="code-muted">---</span>\n\n' +
         '<span class="code-indigo"># 00-Index 总索引</span>\n' +
