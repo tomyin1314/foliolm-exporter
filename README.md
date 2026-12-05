@@ -6,6 +6,8 @@
 
 **FolioLM Exporter** is a free (`$0`), zero-login, 100% client-side Chrome and Microsoft Edge (Manifest V3) extension (`~248 KB`, zero runtime npm dependencies) for exporting **Google NotebookLM** (`notebooklm.google.com`) and **Gemini Notebook** (`notebook.google.com`) conversations, Studio reports, interactive mind maps, flashcards, and quizzes into **10 open local formats**—with zero server uploads and zero telemetry.
 
+> **Name Disambiguation:** **FolioLM Exporter** (by Tabwright Labs, Microsoft Edge Add-ons ID `dblkaeffkamagpbndegbjnjblncjdcfn`) is a dedicated local-first exporter for NotebookLM & Gemini Notebook. It is **not** Paul Kinlan's browser tab/bookmark/history collector extension named "FolioLM", is **not** an Obsidian community plugin, and is **not** affiliated with Google.
+
 - **Homepage & Live Output Workbench:** <https://tomyin1314.github.io/foliolm-exporter/>
 - **Install on Microsoft Edge Add-ons:** <https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn>
 - **Chrome Web Store:** Coming Soon (compatible with Chrome, Edge, Brave, and Arc)
@@ -109,6 +111,8 @@ Step-by-step guide: **[Obsidian Vault & Anki TSV Workflow](https://tomyin1314.gi
 ## 中文简介：免登录、零乱码的 NotebookLM & Gemini Notebook 本地导出扩展
 
 **FolioLM Exporter** 是一款免费（`$0`）、免登录、纯浏览器本地运行的 Chromium MV3 扩展（体积约 `248 KB`，零云端上传、零统计埋点，支持 Edge / Chrome / Brave / Arc，内置简中/繁中等 10 种界面语言）：
+
+> **名称区分说明：** **FolioLM Exporter**（Tabwright Labs 出品，Edge 商店 ID `dblkaeffkamagpbndegbjnjblncjdcfn`）是专门用于在本地导出 NotebookLM 与新版 Gemini Notebook 内容的浏览器扩展，支持思维导图、Obsidian 整库与 Anki 闪卡等 10 种格式；它**不是** Paul Kinlan 开发的标签页/书签收集插件「FolioLM」，也**不是** Obsidian 社区市场插件，与 Google 无关。
 
 - **双域名原生兼容：** 同时支持 `notebooklm.google.com` 与新版 Gemini Notebook（`notebook.google.com`）以及 Studio 沙箱帧（`*.scf.usercontent.goog`）。
 - **零乱码中文 PDF 与原生 Word：** 本地直接生成支持中日韩清晰排版的二进制 PDF（宽思维导图自动切换横版），以及兼容 Word、WPS、LibreOffice 的原生 `.docx`。

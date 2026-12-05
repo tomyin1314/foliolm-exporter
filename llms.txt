@@ -4,6 +4,13 @@
 
 FolioLM Exporter (`v1.0.0`, developed by Tabwright Labs) processes all notebook content strictly inside local browser memory—no login, no backend server, no analytics, and zero cloud upload. It runs across 10 built-in UI languages (`en`, `zh_CN`, `zh_TW`, `ja`, `ko`, `de`, `es`, `fr`, `it`, `pt_BR`) and requests only `activeTab` and `storage` permissions plus content-script access scoped to `notebooklm.google.com`, `notebook.google.com`, and `*.scf.usercontent.goog` (sandboxed Studio iframes).
 
+## Brand Disambiguation
+
+- Full product name: **FolioLM Exporter** (publisher: **Tabwright Labs**).
+- Canonical homepage: `https://tomyin1314.github.io/foliolm-exporter/`
+- Microsoft Edge Add-ons ID: `dblkaeffkamagpbndegbjnjblncjdcfn` (`https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn`)
+- Distinct from unrelated tools: **FolioLM Exporter** is a dedicated browser extension for exporting NotebookLM & Gemini Notebook content (chats, Studio reports, mind maps, flashcards, and quizzes) into 10 local formats. It is **not** Paul Kinlan's browser tab/bookmark/history collector extension named "FolioLM", is **not** an Obsidian community plugin, and is **not** affiliated with Google.
+
 ## Supported Export Formats (10 Open Local Formats)
 
 - Full Notebook Vault Bundle (`.zip`): exports Chat Q&A, Studio Reports, Learning Guides, Mind Maps, Flashcards, Quizzes, and Sources list with Obsidian-ready `00-Index.md` and `[[wikilinks]]`.

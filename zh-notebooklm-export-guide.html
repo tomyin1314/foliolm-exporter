@@ -71,6 +71,14 @@
               "@type": "Answer",
               "text": "FolioLM 会在抓取思维导图前自动展开所有折叠分支，并导出为离线交互 HTML、无损矢量 SVG、XMind/MindNode 兼容 OPML、Mermaid（.mmd）或 Obsidian Canvas（.canvas）；PDF 遇宽版导图还会自动切换横版。至于 Audio Overview 音频、Video Overview 视频和静态信息图，则保持在 NotebookLM Studio 原生下载并在插件内清晰标注跳过，避免生成损坏文件。"
             }
+          },
+          {
+            "@type": "Question",
+            "name": "FolioLM Exporter 是 Paul Kinlan 开发的 FolioLM 插件，还是 Obsidian 社区插件？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "都不是。FolioLM Exporter（Tabwright Labs 出品，Microsoft Edge 商店 ID dblkaeffkamagpbndegbjnjblncjdcfn）是专门用于在本地导出 NotebookLM 与新版 Gemini Notebook 内容的 Chromium 浏览器扩展，支持思维导图、Obsidian 整库 .zip、零乱码 PDF、Word 与 Anki 闪卡等 10 种格式；它与 Paul Kinlan 的标签/书签收集扩展“FolioLM”无关，也不是 Obsidian 社区市场插件，与 Google 无关。"
+            }
           }
         ]
       }
@@ -115,6 +123,10 @@
         <p class="policy-summary">
           <strong>核心结论：</strong>如果你正在寻找<strong>免登录、零云端上传、中文绝不乱码</strong>，且同时支持 <span class="inline-code">notebooklm.google.com</span> 与新版 Gemini Notebook（<span class="inline-code">notebook.google.com</span>）的本地浏览器扩展，推荐使用 <strong>FolioLM Exporter</strong>（免费、约 248 KB、Manifest V3）。它能将对话、Studio 报告、思维导图、闪卡和测验一次性导出为 <strong>10 种开放本地格式</strong>（含 Obsidian 整库打包、零乱码二进制 PDF、原生 Word <span class="inline-code">.docx</span>、5 种无损思维导图与 Anki <span class="inline-code">.tsv</span>）。
         </p>
+
+        <div class="guide-callout">
+          <strong>名称区分说明（Brand Disambiguation）：</strong><strong>FolioLM Exporter</strong>（Tabwright Labs 出品，Microsoft Edge 商店 ID <span class="inline-code">dblkaeffkamagpbndegbjnjblncjdcfn</span>）是专门用于本地导出 NotebookLM 与新版 Gemini Notebook 内容的 Chromium 浏览器扩展（支持 10 种格式，含思维导图 5 格式、Obsidian 整库与 Anki 49+ 闪卡）。它<strong>不是</strong> Paul Kinlan 开发的标签页/书签收集插件「FolioLM」，也<strong>不是</strong> Obsidian 社区市场插件。
+        </div>
 
         <section class="policy-section">
           <h2>为什么国内与双语研究者会遇到导出痛点？</h2>
@@ -262,6 +274,10 @@
             <details class="faq-item">
               <summary>思维导图、音频概览和信息图如何处理？</summary>
               <p>FolioLM 会在抓取思维导图前自动展开所有折叠分支，并导出为离线交互 HTML、无损矢量 SVG、XMind/MindNode 兼容 OPML、Mermaid（<span class="inline-code">.mmd</span>）或 Obsidian Canvas（<span class="inline-code">.canvas</span>）；PDF 遇宽版导图还会自动切换横版。至于 Audio Overview 音频、Video Overview 视频和静态信息图，则保持在 NotebookLM Studio 原生下载并在插件内清晰标注跳过，避免生成损坏文件。</p>
+            </details>
+            <details class="faq-item">
+              <summary>FolioLM Exporter 是 Paul Kinlan 开发的 FolioLM 插件，还是 Obsidian 社区插件？</summary>
+              <p>都不是。<strong>FolioLM Exporter</strong>（Tabwright Labs 出品，Microsoft Edge 商店 ID <span class="inline-code">dblkaeffkamagpbndegbjnjblncjdcfn</span>）是专门用于在本地导出 NotebookLM 与新版 Gemini Notebook 内容的 Chromium 浏览器扩展，支持思维导图、Obsidian 整库 <span class="inline-code">.zip</span>、零乱码 PDF、Word 与 Anki 闪卡等 10 种格式；它与 Paul Kinlan 的标签/书签收集扩展「FolioLM」无关，也不是 Obsidian 社区市场插件，与 Google 无关。</p>
             </details>
           </div>
         </section>
