@@ -6,7 +6,7 @@
   const SITE_CONFIG = {
     version: "v1.0.0",
     chromeStoreUrl: "",
-    edgeStoreUrl: "",
+    edgeStoreUrl: "https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn",
     githubUrl: "https://github.com/tomyin1314/foliolm-exporter"
   };
 
@@ -25,11 +25,11 @@
       footer_install: "Install",
 
       // Hero
-      hero_eyebrow: "v1.0.0 · 222 KB · 100% Local · Zero Login",
+      hero_eyebrow: "v1.0.0 · 248 KB · 100% Local · Zero Login",
       hero_h1: "Own your NotebookLM research. Offline, lossless, forever.",
       hero_lead:
         "Export chats, reports, interactive mind maps, flashcards, and quizzes from NotebookLM and Gemini Notebook into 10 open local formats—without cloud uploads, accounts, or broken CJK typography.",
-      hero_cta_primary: "Install for Chrome & Edge",
+      hero_cta_primary: "Add to Microsoft Edge",
       hero_cta_privacy: "Read Privacy Policy",
       spec_formats_val: "10 Formats",
       spec_formats_lbl: "Vault · PDF · DOCX · HTML · SVG",
@@ -119,7 +119,7 @@
         "Your research notes often contain confidential work documents, unpublished papers, or personal study material. FolioLM was engineered with zero network backends so your content never leaves Chrome.",
       priv_b1: "Zero server uploads, zero third-party analytics SDKs, zero ad pixels.",
       priv_b2: "No account sign-up, no API keys, no remote licensing server calls.",
-      priv_b3: "Zero runtime npm dependencies—just a transparent 222 KB extension package.",
+      priv_b3: "Zero runtime npm dependencies—just a transparent 248 KB extension package.",
       priv_cta: "View Full Privacy Policy →",
       perm_th_key: "Permission / Host",
       perm_th_why: "Why FolioLM requests it",
@@ -132,12 +132,12 @@
       inst_kicker: "Install & Deploy",
       inst_h2: "Ready for Chromium browsers",
       inst_sub: "Works on Google Chrome, Microsoft Edge, Brave, and Arc (Manifest V3). 10 UI languages built-in.",
-      inst_store_title: "Chrome Web Store & Edge Add-ons",
-      inst_store_desc: "Official store packages are under publication review. Once live, one-click installation links will activate here automatically.",
+      inst_store_title: "Microsoft Edge Add-ons & Chrome Web Store",
+      inst_store_desc: "Live now on Microsoft Edge Add-ons for one-click installation. Chrome Web Store listing coming soon.",
       inst_btn_chrome: "Chrome Web Store (Coming Soon)",
-      inst_btn_edge: "Edge Add-ons (Coming Soon)",
+      inst_btn_edge: "Add to Microsoft Edge",
       inst_btn_chrome_live: "Add to Chrome",
-      inst_btn_edge_live: "Add to Edge",
+      inst_btn_edge_live: "Add to Microsoft Edge",
       inst_local_title: "Load Unpacked Locally (Early Access / QA)",
       inst_local_desc: "Test or run FolioLM v1.0.0 right now from the local extension bundle with zero external dependencies:",
       inst_s1: "Open chrome://extensions (or edge://extensions) and enable Developer Mode.",
@@ -197,11 +197,11 @@
       footer_install: "安装方式",
 
       // Hero
-      hero_eyebrow: "v1.0.0 · 仅 222 KB · 100% 本地处理 · 免登录",
+      hero_eyebrow: "v1.0.0 · 仅 248 KB · 100% 本地处理 · 免登录",
       hero_h1: "把 NotebookLM 的研究沉淀，无损归档到本地。",
       hero_lead:
         "一键导出 NotebookLM 与 Gemini Notebook 中的对话、报告、可交互思维导图、闪卡与测验为 10 种开放本地格式——无需上传云端、无需注册账号、中文排版零乱码。",
-      hero_cta_primary: "安装 Chrome / Edge 扩展",
+      hero_cta_primary: "前往 Edge 商店安装",
       hero_cta_privacy: "查看隐私政策",
       spec_formats_val: "10 种格式",
       spec_formats_lbl: "Vault · PDF · DOCX · 交互导图 · SVG",
@@ -291,7 +291,7 @@
         "你的 NotebookLM 往往包含公司内部资料、未发表论文或个人核心知识库。FolioLM 从设计之初就没有任何云端服务器，确保你的数据永远只留在本地浏览器中。",
       priv_b1: "零服务器上传，零第三方统计 SDK，零广告追踪代码。",
       priv_b2: "无需注册账号，无需填写 API Key，无任何远程校验请求。",
-      priv_b3: "零运行时 npm 外部依赖，打包体积仅 222 KB，干净透明。",
+      priv_b3: "零运行时 npm 外部依赖，打包体积仅 248 KB，干净透明。",
       priv_cta: "阅读完整隐私政策 →",
       perm_th_key: "权限 / 域名范围",
       perm_th_why: "实际用途说明",
@@ -304,10 +304,10 @@
       inst_kicker: "安装与使用",
       inst_h2: "支持主流 Chromium 浏览器",
       inst_sub: "兼容 Google Chrome、Microsoft Edge、Brave 与 Arc（Manifest V3），内置 10 种界面语言自动切换。",
-      inst_store_title: "Chrome 应用商店 & Edge 加载项",
-      inst_store_desc: "官方商店版本正在准备审核上线。通过审核后，下方按钮将直接链接至官方一键安装页面。",
+      inst_store_title: "Microsoft Edge 加载项 & Chrome 应用商店",
+      inst_store_desc: "现已正式上架 Microsoft Edge 加载项商店，点击下方按钮即可免费一键安装；Chrome 应用商店版本即将上线。",
       inst_btn_chrome: "Chrome 应用商店（即将上架）",
-      inst_btn_edge: "Edge 加载项商店（即将上架）",
+      inst_btn_edge: "前往 Edge 商店安装",
       inst_btn_chrome_live: "前往 Chrome 商店安装",
       inst_btn_edge_live: "前往 Edge 商店安装",
       inst_local_title: "本地加载体验版（抢先测试 / 自用）",
