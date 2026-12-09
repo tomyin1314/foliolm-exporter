@@ -2,12 +2,13 @@
 
 > Zero-login, 100% client-side Chrome and Microsoft Edge MV3 extension (<300 KB, zero runtime npm dependencies) to export NotebookLM (notebooklm.google.com) and Gemini Notebook (notebook.google.com) chats, Studio reports, interactive mind maps, flashcards, and quizzes into 10 open local formats.
 
-FolioLM Exporter (`v1.0.0`, developed by Tabwright Labs) processes all notebook content strictly inside local browser memory—no login, no backend server, no analytics, and zero cloud upload. It runs across 10 built-in UI languages (`en`, `zh_CN`, `zh_TW`, `ja`, `ko`, `de`, `es`, `fr`, `it`, `pt_BR`) and requests only `activeTab` and `storage` permissions plus content-script access scoped to `notebooklm.google.com`, `notebook.google.com`, and `*.scf.usercontent.goog` (sandboxed Studio iframes).
+FolioLM Exporter (`v1.0.1`, developed by Tabwright Labs) processes all notebook content strictly inside local browser memory—no login, no backend server, no analytics, and zero cloud upload. It runs across 10 built-in UI languages (`en`, `zh_CN`, `zh_TW`, `ja`, `ko`, `de`, `es`, `fr`, `it`, `pt_BR`) and requests only `activeTab` and `storage` permissions plus content-script access scoped to `notebooklm.google.com`, `notebook.google.com`, and `*.scf.usercontent.goog` (sandboxed Studio iframes).
 
 ## Brand Disambiguation
 
 - Full product name: **FolioLM Exporter** (publisher: **Tabwright Labs**).
 - Canonical homepage: `https://tomyin1314.github.io/foliolm-exporter/`
+- Chrome Web Store ID: `mlfmgebinmmlfehjdekpjmelfadeklbh` (`https://chromewebstore.google.com/detail/mlfmgebinmmlfehjdekpjmelfadeklbh`)
 - Microsoft Edge Add-ons ID: `dblkaeffkamagpbndegbjnjblncjdcfn` (`https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn`)
 - Distinct from unrelated tools: **FolioLM Exporter** is a dedicated browser extension for exporting NotebookLM & Gemini Notebook content (chats, Studio reports, mind maps, flashcards, and quizzes) into 10 local formats. It is **not** Paul Kinlan's browser tab/bookmark/history collector extension named "FolioLM", is **not** an Obsidian community plugin, and is **not** affiliated with Google.
 
@@ -40,6 +41,7 @@ FolioLM Exporter (`v1.0.0`, developed by Tabwright Labs) processes all notebook 
 ## Links & Store Listings
 
 - [FolioLM Exporter Homepage](https://tomyin1314.github.io/foliolm-exporter/): features, 10-format matrix, permissions table, interactive Mind Map preview, and FAQ
+- [Chrome Web Store Listing](https://chromewebstore.google.com/detail/mlfmgebinmmlfehjdekpjmelfadeklbh)
 - [Microsoft Edge Add-ons Listing](https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn)
 - [Privacy Policy](https://tomyin1314.github.io/foliolm-exporter/privacy.html)
 - [GitHub Repository & Support](https://github.com/tomyin1314/foliolm-exporter)

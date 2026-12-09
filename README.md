@@ -1,16 +1,17 @@
 # FolioLM Exporter — Local-First NotebookLM & Gemini Notebook Exporter
 
 [![Website](https://img.shields.io/badge/Website-tomyin1314.github.io%2Ffoliolm--exporter-0f766e)](https://tomyin1314.github.io/foliolm-exporter/)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20v1.0.1-4285f4)](https://chromewebstore.google.com/detail/mlfmgebinmmlfehjdekpjmelfadeklbh)
 [![Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge-Install%20v1.0.0-0078d7)](https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Client--Side-16a34a)](https://tomyin1314.github.io/foliolm-exporter/privacy.html)
 
 **FolioLM Exporter** is a free (`$0`), zero-login, 100% client-side Chrome and Microsoft Edge (Manifest V3) extension (`~248 KB`, zero runtime npm dependencies) for exporting **Google NotebookLM** (`notebooklm.google.com`) and **Gemini Notebook** (`notebook.google.com`) conversations, Studio reports, interactive mind maps, flashcards, and quizzes into **10 open local formats**—with zero server uploads and zero telemetry.
 
-> **Name Disambiguation:** **FolioLM Exporter** (by Tabwright Labs, Microsoft Edge Add-ons ID `dblkaeffkamagpbndegbjnjblncjdcfn`) is a dedicated local-first exporter for NotebookLM & Gemini Notebook. It is **not** Paul Kinlan's browser tab/bookmark/history collector extension named "FolioLM", is **not** an Obsidian community plugin, and is **not** affiliated with Google.
+> **Name Disambiguation:** **FolioLM Exporter** (by Tabwright Labs, Chrome Web Store ID `mlfmgebinmmlfehjdekpjmelfadeklbh`, Microsoft Edge Add-ons ID `dblkaeffkamagpbndegbjnjblncjdcfn`) is a dedicated local-first exporter for NotebookLM & Gemini Notebook. It is **not** Paul Kinlan's browser tab/bookmark/history collector extension named "FolioLM", is **not** an Obsidian community plugin, and is **not** affiliated with Google.
 
 - **Homepage & Live Output Workbench:** <https://tomyin1314.github.io/foliolm-exporter/>
+- **Install on Chrome Web Store:** <https://chromewebstore.google.com/detail/mlfmgebinmmlfehjdekpjmelfadeklbh>
 - **Install on Microsoft Edge Add-ons:** <https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn>
-- **Chrome Web Store:** Coming Soon (compatible with Chrome, Edge, Brave, and Arc)
 - **Privacy Policy:** <https://tomyin1314.github.io/foliolm-exporter/privacy.html>
 - **AI Discovery Spec (`llms.txt`):** <https://tomyin1314.github.io/foliolm-exporter/llms.txt>
 
@@ -125,6 +126,7 @@ Step-by-step guide: **[Obsidian Vault & Anki TSV Workflow](https://tomyin1314.gi
 
 ## Support
 
+- Chrome Web Store: <https://chromewebstore.google.com/detail/mlfmgebinmmlfehjdekpjmelfadeklbh>
 - Edge Add-ons: <https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn>
 - Issue Tracker: <https://github.com/tomyin1314/foliolm-exporter/issues>
 - Contact: `tabwright.dev@gmail.com`
