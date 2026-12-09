@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export a NotebookLM Quiz (Anki TSV, PDF &amp; Word) — Free</title>
+  <meta name="description" content="Export NotebookLM &amp; Gemini Notebook quizzes and flashcards to Anki TSV, Markdown/Obsidian, CJK-safe PDF, and Word (.docx) locally for free ($0) with zero login.">
+  <link rel="canonical" href="https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html">
+  <link rel="alternate" hreflang="en" href="https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html">
+  <meta property="og:title" content="How to Export a NotebookLM Quiz to Anki TSV, Markdown, PDF &amp; Word (Free)">
+  <meta property="og:description" content="Extract multiple-choice options (A–D), answer keys, rationales, hints, and 49+ flashcards from NotebookLM &amp; Gemini Notebook locally ($0, zero login).">
+  <meta property="og:url" content="https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html">
+  <meta property="og:site_name" content="FolioLM Exporter">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tabwright.dev/#org",
+        "name": "Tabwright Labs",
+        "url": "https://tabwright.dev/",
+        "email": "tabwright.dev@gmail.com"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html#article",
+        "headline": "How to Export a NotebookLM Quiz to Anki TSV, Markdown, PDF & Word (Free, Zero Login)",
+        "description": "Step-by-step guide to exporting Google NotebookLM and Gemini Notebook quizzes (multiple-choice A-D options, answer keys, rationales, hints) and 49+ virtualized flashcard decks locally into Anki TSV, Markdown/Obsidian, CJK-safe PDF, native Word (.docx), and Full Vault ZIP.",
+        "url": "https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html",
+        "inLanguage": "en",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": { "@id": "https://tabwright.dev/#org" },
+        "publisher": { "@id": "https://tabwright.dev/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I export a NotebookLM quiz with options, answer keys, and rationales for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your Quiz or Flashcard deck inside NotebookLM (notebooklm.google.com) or Gemini Notebook (notebook.google.com), click FolioLM Exporter, and pick Anki .tsv, Markdown/Obsidian .md, CJK-safe PDF, native Word .docx, or Full Notebook Vault .zip. FolioLM reads the sandboxed Studio iframe locally inside your browser for free ($0) with zero login and preserves A/B/C/D options, the marked answer key, rationales, and hints."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I import a NotebookLM quiz into Anki without broken formatting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export the quiz as Anki TSV (<title>-anki.tsv), open Anki Desktop, choose File -> Import, select Tab as the field separator, enable Allow HTML in fields, and map Field 1 to Front and Field 2 to Back. Multiple-choice options stay cleanly line-broken on the Front via <br>, while the answer key, rationale, and hint appear cleanly on the Back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does FolioLM Exporter compare to NotebookLM Tools (nlmtools.com) for exporting quizzes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NotebookLM Tools (nlmtools.com) offers CSV, Anki CSV, and Print/PDF quiz export modes, with paid Pro plans priced at $7/month, $29/year, or $59 lifetime. FolioLM Exporter is $0 free with zero login and zero cloud upload, supports both notebooklm.google.com and notebook.google.com, and exports quizzes plus 49+ flashcards into Anki .tsv, Markdown/Obsidian .md, CJK-safe PDF, native Word .docx, and Full Vault .zip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export quizzes from the newer Gemini Notebook (notebook.google.com) domain and in CJK languages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FolioLM Exporter runs natively on both notebooklm.google.com and notebook.google.com as well as Google's sandboxed *.scf.usercontent.goog Studio iframes. It generates CJK-safe direct binary PDFs, UTF-8 Anki .tsv files, and native OOXML .docx documents so Chinese, Japanese, and Korean quizzes export without garbled characters."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="guide">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="FolioLM Exporter Home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        <span>FolioLM Exporter</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#formats">Formats</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Add to Edge</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="policy-main">
+    <div class="container">
+      <article class="policy-shell guide-shell">
+        <div class="policy-meta">
+          <span class="pill pill-brand">Quiz &amp; Study Guide · 2026</span>
+          <span class="pill">Anki .tsv · Markdown · PDF · Word .docx</span>
+        </div>
+
+        <h1>How to Export a NotebookLM Quiz to Anki TSV, Markdown, PDF &amp; Word (Free)</h1>
+
+        <p class="policy-summary">
+          <strong>Bottom line:</strong> Google NotebookLM does not provide a native Export button for Studio Quizzes or Flashcards, and manual copy-paste drops hidden answer keys, rationales, and virtualized cards. <strong>FolioLM Exporter</strong> extracts every multiple-choice question (A/B/C/D options, correct answer, rationale, and hint) and 49+ virtualized flashcards directly from NotebookLM (<span class="inline-code">notebooklm.google.com</span>) and Gemini Notebook (<span class="inline-code">notebook.google.com</span>) into <strong>Anki <span class="inline-code">.tsv</span></strong>, <strong>Markdown / Obsidian <span class="inline-code">.md</span></strong>, <strong>CJK-safe <span class="inline-code">.pdf</span></strong>, <strong>native Word <span class="inline-code">.docx</span></strong>, or a <strong>Full Vault <span class="inline-code">.zip</span></strong>—100% locally for free ($0) with zero login.
+        </p>
+
+        <div class="guide-callout">
+          <strong>Name Disambiguation:</strong> <strong>FolioLM Exporter</strong> (by Tabwright Labs, Microsoft Edge Add-ons ID <span class="inline-code">dblkaeffkamagpbndegbjnjblncjdcfn</span>) is a local-first MV3 Chromium extension (~248 KB, zero runtime npm dependencies). It is unrelated to Paul Kinlan's tab/bookmark collector extension named "FolioLM", is not an Obsidian community plugin, and is not affiliated with Google.
+        </div>
+
+        <section class="policy-section">
+          <h2>Why Manual Copy-Paste Breaks on NotebookLM Quizzes</h2>
+          <p>
+            Unlike plain Studio notes, NotebookLM renders interactive <strong>Quizzes</strong> and <strong>Flashcards</strong> inside sandboxed <span class="inline-code">*.scf.usercontent.goog</span> iframes with virtualized carousels:
+          </p>
+          <ul>
+            <li><strong>Hidden answer keys &amp; rationales:</strong> You normally have to click each multiple-choice option one by one before NotebookLM reveals the explanation or hint.</li>
+            <li><strong>Virtualized card stacks:</strong> Only the active question or card exists in the visible DOM, so standard copy-paste or browser Print captures just 1 item out of a 20–50 card deck.</li>
+            <li><strong>UI chrome &amp; math noise:</strong> Manual selection pulls in icon labels, progress counters (<span class="inline-code">1/49</span>), and "Show Answer" buttons while breaking inline <span class="inline-code">$...$</span> math.</li>
+          </ul>
+          <p>
+            FolioLM Exporter avoids fragile screenshots using a 3-tier local extraction pipeline strictly inside your browser tab: first parsing serialized Studio app state (<span class="inline-code">&lt;app-root data-app-data&gt;</span>) and embedded JSON payloads inside the sandboxed frame (recovering every question, labeled <span class="inline-code">A./B./C./D.</span> option, <span class="inline-code">isCorrect</span> flag, rationale, and hint in one pass), then falling back to automatic DOM carousel stepping (even recovering cards when started mid-deck or from the completion summary screen) while stripping UI noise.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>Step-by-Step: Export a NotebookLM Quiz in 5 Local Formats</h2>
+          <ol>
+            <li><strong>Install FolioLM Exporter:</strong> Add it free from <a href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons</a> (Chrome Web Store listing pending review; Chrome, Brave, and Arc users can also load the open local bundle unpacked—see the <a href="./index.html#install">Install section</a>).</li>
+            <li><strong>Open your Quiz or Flashcard deck:</strong> Open any notebook on <span class="inline-code">notebooklm.google.com</span> or <span class="inline-code">notebook.google.com</span> and click your Quiz (or select multiple Studio artifacts in the batch list).</li>
+            <li><strong>Choose your target format:</strong> Click the FolioLM toolbar icon and pick <strong>Anki Flashcards (<span class="inline-code">.tsv</span>)</strong>, <strong>Markdown / Obsidian (<span class="inline-code">.md</span>)</strong>, <strong>Direct Binary PDF (<span class="inline-code">.pdf</span>)</strong>, <strong>Native Word (<span class="inline-code">.docx</span>)</strong>, or <strong>Full Notebook Vault (<span class="inline-code">.zip</span>)</strong>.</li>
+            <li><strong>Download straight from browser memory:</strong> Zero accounts, zero cloud upload, and zero export quotas—your file saves immediately to local disk.</li>
+          </ol>
+
+          <h3>Example 1: Anki TSV Output (<span class="inline-code">&lt;title&gt;-anki.tsv</span>)</h3>
+          <p>
+            Each quiz item exports as a clean 2-column tab-separated row (<span class="inline-code">Front \t Back</span>). Multiple-choice options stay neatly line-broken on the front via <span class="inline-code">&lt;br&gt;</span>, and the answer key plus rationale/hint appear cleanly on the back:
+          </p>
+          <pre class="guide-code"># Tab-separated: Front \t Back (UTF-8, ready for Anki Desktop)
+Which retrieval stage improves recall on technical jargon?&lt;br&gt;A. Dense embeddings alone&lt;br&gt;B. Hybrid BM25 + vector search&lt;br&gt;C. Random chunk sampling&lt;br&gt;D. Larger batch size	B. Hybrid BM25 + vector search&lt;br&gt;&lt;br&gt;&lt;small&gt;Lexical BM25 catches exact acronyms and part numbers that dense vectors blur. | Hint: Combine keyword and semantic matching.&lt;/small&gt;</pre>
+
+          <div class="guide-callout">
+            <strong>Anki Desktop Import Tip:</strong> Open Anki Desktop → <strong>File → Import…</strong> → choose your <span class="inline-code">-anki.tsv</span> file → verify <strong>Field separator: Tab</strong>, check <strong>Allow HTML in fields</strong> (so <span class="inline-code">&lt;br&gt;</span> line breaks and <span class="inline-code">&lt;small&gt;</span> rationales render cleanly), map <strong>Field 1 → Front</strong> and <strong>Field 2 → Back</strong>, and click <strong>Import</strong>.
+          </div>
+
+          <h3>Example 2: Markdown &amp; Obsidian Output (<span class="inline-code">.md</span>)</h3>
+          <p>
+            Need a readable study sheet or Obsidian review note with <span class="inline-code">$...$</span> / <span class="inline-code">$$...$$</span> LaTeX math preserved? FolioLM formats each quiz item with structured headings, options, answer key, and rationale notes:
+          </p>
+          <pre class="guide-code">## Quiz &amp; Flashcards
+
+### 1. Which retrieval stage improves recall on technical jargon?
+
+- A. Dense embeddings alone
+- B. Hybrid BM25 + vector search
+- C. Random chunk sampling
+- D. Larger batch size
+
+- **Answer:** B. Hybrid BM25 + vector search
+- **Note:** Lexical BM25 catches exact acronyms and part numbers that dense vectors blur. | Hint: Combine keyword and semantic matching.</pre>
+        </section>
+
+        <section class="policy-section">
+          <h2>Quiz Export Tool Comparison: FolioLM Exporter vs NotebookLM Tools (nlmtools.com)</h2>
+          <p>
+            Several browser extensions can export NotebookLM quizzes. Below is an objective comparison of <strong>FolioLM Exporter</strong> against <strong>NotebookLM Tools (<span class="inline-code">nlmtools.com</span>)</strong>—a widely used freemium NotebookLM toolkit—and manual browser copy-paste:
+          </p>
+
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="is-highlight">FolioLM Exporter</th>
+                  <th>NotebookLM Tools (<span class="inline-code">nlmtools.com</span>)</th>
+                  <th>Manual Copy / Browser Print</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Price</strong></td>
+                  <td class="is-highlight">$0 (Free, no paywall or quotas)</td>
+                  <td>Freemium; Pro plans $7/mo, $29/yr, or $59 lifetime</td>
+                  <td>Free (slow, manual clicks)</td>
+                </tr>
+                <tr>
+                  <td><strong>Account / Cloud Upload</strong></td>
+                  <td class="is-highlight">Zero login · 100% local browser memory</td>
+                  <td>Account / Polar.sh license for Pro features</td>
+                  <td>Local clipboard / print dialog</td>
+                </tr>
+                <tr>
+                  <td><strong>Quiz Output Formats</strong></td>
+                  <td class="is-highlight">Anki <span class="inline-code">.tsv</span>, Markdown/Obsidian <span class="inline-code">.md</span>, CJK-safe <span class="inline-code">.pdf</span>, Word <span class="inline-code">.docx</span>, Vault <span class="inline-code">.zip</span></td>
+                  <td>CSV (8-column), Anki CSV (with MathJax), Print / PDF (Questions + Answer Key)</td>
+                  <td>Plain text or clipped single-question print</td>
+                </tr>
+                <tr>
+                  <td><strong>Options, Answer Keys &amp; Rationales</strong></td>
+                  <td class="is-highlight">Captures A–D options, correct key, rationales &amp; hints in one pass</td>
+                  <td>Captures options, correct answers &amp; explanations</td>
+                  <td>Must click each answer manually first</td>
+                </tr>
+                <tr>
+                  <td><strong>Dual Domain Support</strong></td>
+                  <td class="is-highlight"><span class="inline-code">notebooklm.google.com</span> + <span class="inline-code">notebook.google.com</span></td>
+                  <td>Focused on <span class="inline-code">notebooklm.google.com</span></td>
+                  <td>Manual per tab</td>
+                </tr>
+                <tr>
+                  <td><strong>CJK PDF &amp; Native Word (<span class="inline-code">.docx</span>)</strong></td>
+                  <td class="is-highlight">Direct CJK-safe binary PDF + pure OOXML <span class="inline-code">.docx</span> (Word / WPS)</td>
+                  <td>Print / PDF mode; CSV focus rather than native <span class="inline-code">.docx</span></td>
+                  <td>Breaks layout &amp; cuts off scroll panels</td>
+                </tr>
+                <tr>
+                  <td><strong>Batch Multi-Quiz &amp; Full Vault</strong></td>
+                  <td class="is-highlight">Merge into 1 doc or Split into <span class="inline-code">.zip</span> + Obsidian <span class="inline-code">00-Index.md</span></td>
+                  <td>Export from active quiz / toolkit views</td>
+                  <td>One question at a time</td>
+                </tr>
+                <tr>
+                  <td><strong>Permissions &amp; Footprint</strong></td>
+                  <td class="is-highlight">~248 KB · <span class="inline-code">activeTab</span> + <span class="inline-code">storage</span> only · 0 analytics</td>
+                  <td>Multi-feature productivity suite (100k+ users)</td>
+                  <td>No extension required</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul>
+            <li><strong>Choose FolioLM Exporter</strong> if you want a strictly local, $0 free exporter with zero account sign-up that handles Quizzes, 49+ Flashcards, CJK-safe PDFs, editable Word (<span class="inline-code">.docx</span>) worksheets, Obsidian Vaults (<span class="inline-code">.zip</span>), and 5 non-blurry Mind Map formats across both NotebookLM and Gemini Notebook.</li>
+            <li><strong>Choose NotebookLM Tools (<span class="inline-code">nlmtools.com</span>)</strong> if you specifically need an 8-column spreadsheet CSV schema or broader NotebookLM UI workspace utilities and are comfortable with its paid Pro tiers ($7/mo–$59 lifetime).</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>Multi-Quiz Batch Export &amp; Transparent Scope</h2>
+          <p>
+            Studying across an entire course notebook? FolioLM lets you multi-select several Quizzes, Flashcard decks, Study Guides, and Chat Q&amp;A threads at once—either <strong>Merge into 1 Document</strong> (for a single printable exam review PDF or Word packet) or <strong>Split into Individual Files (<span class="inline-code">.zip</span>)</strong>, where each quiz receives its own numbered file (<span class="inline-code">01-...</span>, <span class="inline-code">02-...</span>).
+          </p>
+          <p>
+            To keep exports clean and reliable, native media items—<strong>Audio Overviews</strong>, <strong>Video Overviews</strong>, and static <strong>Image Infographics</strong>—stay inside NotebookLM Studio for direct download and are clearly marked skipped rather than generating empty files.
+          </p>
+
+          <div class="guide-cta-bar">
+            <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/dblkaeffkamagpbndegbjnjblncjdcfn" target="_blank" rel="noopener noreferrer">Add FolioLM to Microsoft Edge (Free)</a>
+            <a class="btn btn-secondary" href="./vs-notebooklm-exporters.html">See Full 2026 Exporter Comparison →</a>
+          </div>
+        </section>
+
+        <section class="policy-section" id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How do I export a NotebookLM quiz with options, answer keys, and rationales for free?</summary>
+              <p>Open your Quiz or Flashcard deck inside NotebookLM (<span class="inline-code">notebooklm.google.com</span>) or Gemini Notebook (<span class="inline-code">notebook.google.com</span>), click FolioLM Exporter, and pick Anki <span class="inline-code">.tsv</span>, Markdown/Obsidian <span class="inline-code">.md</span>, CJK-safe PDF, native Word <span class="inline-code">.docx</span>, or Full Notebook Vault <span class="inline-code">.zip</span>. FolioLM reads the sandboxed Studio iframe locally inside your browser for free ($0) with zero login and preserves A/B/C/D options, the marked answer key, rationales, and hints.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I import a NotebookLM quiz into Anki without broken formatting?</summary>
+              <p>Export the quiz as Anki TSV (<span class="inline-code">&lt;title&gt;-anki.tsv</span>), open Anki Desktop, choose File -&gt; Import, select Tab as the field separator, enable Allow HTML in fields, and map Field 1 to Front and Field 2 to Back. Multiple-choice options stay cleanly line-broken on the Front via <span class="inline-code">&lt;br&gt;</span>, while the answer key, rationale, and hint appear cleanly on the Back.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does FolioLM Exporter compare to NotebookLM Tools (nlmtools.com) for exporting quizzes?</summary>
+              <p>NotebookLM Tools (nlmtools.com) offers CSV, Anki CSV, and Print/PDF quiz export modes, with paid Pro plans priced at $7/month, $29/year, or $59 lifetime. FolioLM Exporter is $0 free with zero login and zero cloud upload, supports both <span class="inline-code">notebooklm.google.com</span> and <span class="inline-code">notebook.google.com</span>, and exports quizzes plus 49+ flashcards into Anki <span class="inline-code">.tsv</span>, Markdown/Obsidian <span class="inline-code">.md</span>, CJK-safe PDF, native Word <span class="inline-code">.docx</span>, and Full Vault <span class="inline-code">.zip</span>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I export quizzes from the newer Gemini Notebook (notebook.google.com) domain and in CJK languages?</summary>
+              <p>Yes. FolioLM Exporter runs natively on both <span class="inline-code">notebooklm.google.com</span> and <span class="inline-code">notebook.google.com</span> as well as Google's sandboxed <span class="inline-code">*.scf.usercontent.goog</span> Studio iframes. It generates CJK-safe direct binary PDFs, UTF-8 Anki <span class="inline-code">.tsv</span> files, and native OOXML <span class="inline-code">.docx</span> documents so Chinese, Japanese, and Korean quizzes export without garbled characters.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>Related Guides</h2>
+          <div class="guide-cards">
+            <a class="guide-card" href="./vs-notebooklm-exporters.html">
+              <span class="guide-card-kicker">Comparison Matrix · 2026</span>
+              <h3>FolioLM vs NotebookLM Tools, NotebookLM to PDF &amp; Kortex</h3>
+              <p>Compare zero-cloud privacy, quiz &amp; flashcard export, CJK PDF, LaTeX math, Mind Maps, and pricing.</p>
+              <span class="guide-card-link">Read comparison →</span>
+            </a>
+            <a class="guide-card" href="./obsidian-anki-workflow.html">
+              <span class="guide-card-kicker">Obsidian &amp; Anki</span>
+              <h3>Export 49+ Flashcards to Anki TSV &amp; Sync a Full Obsidian Vault</h3>
+              <p>Package chats, reports, <span class="inline-code">00-Index.md</span>, <span class="inline-code">.canvas</span>, and virtualized Flashcards locally.</p>
+              <span class="guide-card-link">Read workflow →</span>
+            </a>
+            <a class="guide-card" href="./best-notebooklm-exporters-2026.html">
+              <span class="guide-card-kicker">Mind Maps &amp; Buyer's Guide</span>
+              <h3>Best NotebookLM Exporters &amp; 5 Non-Blurry Mind Map Formats (2026)</h3>
+              <p>Export Studio Mind Maps to offline HTML, vector SVG, OPML, Mermaid, and Obsidian Canvas.</p>
+              <span class="guide-card-link">Read 2026 guide →</span>
+            </a>
+            <a class="guide-card" href="./zh-notebooklm-export-guide.html">
+              <span class="guide-card-kicker">中文指南</span>
+              <h3>NotebookLM 与新版 Gemini Notebook 本地导出推荐</h3>
+              <p>覆盖零乱码 PDF、原生 Word、Obsidian 知识库打包与 Anki 闪卡/测验导出。</p>
+              <span class="guide-card-link">查看中文指南 →</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FolioLM Exporter · v1.0.0 · 100% client-side browser extension. Not affiliated with Google.</span>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./vs-notebooklm-exporters.html">Compare</a>
+        <a href="./notebooklm-export-quiz.html">Quiz Export</a>
+        <a href="./obsidian-anki-workflow.html">Obsidian &amp; Anki</a>
+        <a href="./best-notebooklm-exporters-2026.html">2026 Guide</a>
+        <a href="./zh-notebooklm-export-guide.html">中文指南</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/tomyin1314/foliolm-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

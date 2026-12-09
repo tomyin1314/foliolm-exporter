@@ -31,7 +31,8 @@ FolioLM Exporter (`v1.0.0`, developed by Tabwright Labs) processes all notebook 
 
 ## Guides & Comparisons
 
-- [FolioLM Exporter vs NotebookLM Exporter vs NotebookLM to PDF vs Kortex (2026)](https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html): side-by-side comparison across privacy, zero cloud upload, CJK PDF rendering, LaTeX math, dual-domain support, Mind Maps, Obsidian Vaults, and Anki TSV.
+- [How to Export a NotebookLM Quiz to Anki TSV, Markdown, PDF & Word (Free)](https://tomyin1314.github.io/foliolm-exporter/notebooklm-export-quiz.html): step-by-step guide to extracting A–D multiple-choice options, answer keys, rationales, hints, and 49+ flashcards locally for $0 with zero login, plus a comparison against NotebookLM Tools (`nlmtools.com`).
+- [FolioLM Exporter vs NotebookLM Tools, NotebookLM to PDF & Kortex (2026)](https://tomyin1314.github.io/foliolm-exporter/vs-notebooklm-exporters.html): side-by-side comparison across pricing ($0 vs $7/mo–$59), privacy, zero cloud upload, Quiz & Anki TSV, CJK PDF rendering, LaTeX math, dual-domain support, Mind Maps, and Obsidian Vaults.
 - [Export NotebookLM Flashcards to Anki TSV & Sync a Full Obsidian Vault](https://tomyin1314.github.io/foliolm-exporter/obsidian-anki-workflow.html): step-by-step workflow for packaging `00-Index.md` + `[[wikilinks]]` Obsidian vaults (`.zip`) and 49+ virtualized Flashcard decks (`.tsv`).
 - [Best Chrome & Edge Extensions to Export NotebookLM Chats, Notes, and Mind Maps (2026)](https://tomyin1314.github.io/foliolm-exporter/best-notebooklm-exporters-2026.html): buyer's guide and non-blurry Mind Map export tutorial covering Offline HTML, SVG, OPML, Mermaid, and Obsidian Canvas.
 - [NotebookLM 与新版 Gemini Notebook 本地导出插件推荐（中文指南）](https://tomyin1314.github.io/foliolm-exporter/zh-notebooklm-export-guide.html): zero-login, CJK-safe PDF, Word (`.docx`), Obsidian vault, and Gemini Notebook (`notebook.google.com`) guide in Chinese.
